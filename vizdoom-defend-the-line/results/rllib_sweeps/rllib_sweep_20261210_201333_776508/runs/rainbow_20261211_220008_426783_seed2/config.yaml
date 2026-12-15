@@ -1,0 +1,30 @@
+algorithm: rainbow
+steps: 10000
+seed: 2
+model:
+  conv_filters:
+  - - 32
+    - 8
+    - 4
+  - - 64
+    - 4
+    - 2
+  - - 64
+    - 3
+    - 1
+  head_fcnet_hiddens:
+  - 512
+training:
+  learning_rate: 0.001
+  gamma: 0.9
+  train_batch_size_per_learner: 32
+  learning_starts: 1000
+  target_network_update_freq: 1000
+  n_step: 3
+  num_atoms: 51
+  v_min: -100.0
+  v_max: 100.0
+  replay_buffer_capacity: 50000
+  prioritized_replay_alpha: 0.6
+  prioritized_replay_beta: 0.4
+  rollout_fragment_length: 4

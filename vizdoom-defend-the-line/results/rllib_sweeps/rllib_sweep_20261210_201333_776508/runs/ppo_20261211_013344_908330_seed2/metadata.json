@@ -1,0 +1,10 @@
+{
+  "algorithm": "ppo",
+  "run_id": "ppo_20261211_013344_908330_seed2",
+  "seed": 2,
+  "requested_steps": 10000,
+  "sampled_steps": 10240,
+  "training_iterations": 20,
+  "duration_seconds": 249.04505129999598,
+  "checkpoint": null
+}

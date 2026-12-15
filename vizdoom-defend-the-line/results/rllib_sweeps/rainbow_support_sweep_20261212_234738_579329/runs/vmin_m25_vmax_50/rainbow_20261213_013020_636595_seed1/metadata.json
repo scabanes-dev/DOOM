@@ -1,0 +1,12 @@
+{
+  "algorithm": "rainbow",
+  "run_id": "rainbow_20261213_013020_636595_seed1",
+  "seed": 1,
+  "requested_steps": 10000,
+  "sampled_steps": 10000,
+  "training_iterations": 10,
+  "duration_seconds": 551.5709246999759,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce GTX 1060 6GB",
+  "checkpoint": null
+}

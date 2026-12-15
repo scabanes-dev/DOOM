@@ -1,0 +1,10 @@
+{
+  "algorithm": "rainbow",
+  "run_id": "rainbow_20261211_112156_078191_seed0",
+  "seed": 0,
+  "requested_steps": 10000,
+  "sampled_steps": 10000,
+  "training_iterations": 10,
+  "duration_seconds": 948.2790153999995,
+  "checkpoint": null
+}

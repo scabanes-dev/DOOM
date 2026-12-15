@@ -1,0 +1,52 @@
+steps: 50000
+seeds: [0, 1, 2]
+evaluation_episodes: 50
+evaluation_seed: 200
+output_dir: results/final_comparisons
+models:
+  dqn:
+    type: torch
+    architecture:
+      conv_filters: [[32, 8, 4], [64, 3, 2], [64, 3, 1], [64, 3, 1]]
+      head_size: 256
+    training:
+      buffer_size: 5000
+      batch_size: 128
+      learning_starts: 1000
+      target_update_freq: 1000
+      epsilon_decay_steps: 40000
+      min_epsilon: 0.05
+      learning_rate: 0.00005
+      gamma: 0.99
+  dueling:
+    type: torch
+    architecture:
+      conv_filters: [[64, 8, 4], [128, 3, 2], [128, 3, 1]]
+      head_size: 1024
+    training:
+      buffer_size: 5000
+      batch_size: 128
+      learning_starts: 1000
+      target_update_freq: 1000
+      epsilon_decay_steps: 40000
+      min_epsilon: 0.05
+      learning_rate: 0.00005
+      gamma: 0.90
+  ppo:
+    type: rllib
+    base_config: ppo_final_tuned_50k.yaml
+    architecture:
+      conv_filters: [[32, 6, 3], [64, 4, 2]]
+      head_size: 1024
+    training_overrides:
+      learning_rate: 0.0005
+      gamma: 0.90
+  rainbow:
+    type: rllib
+    base_config: rainbow_final_tuned_50k.yaml
+    architecture:
+      conv_filters: [[64, 8, 4], [128, 3, 2], [128, 3, 1]]
+      head_size: 1024
+    training_overrides:
+      learning_rate: 0.00005
+      gamma: 0.999

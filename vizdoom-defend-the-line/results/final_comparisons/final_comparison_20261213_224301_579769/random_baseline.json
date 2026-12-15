@@ -1,0 +1,8 @@
+{
+  "algorithm": "random",
+  "episodes": 50,
+  "seed": 200,
+  "mean_return": 7.72,
+  "std_return": 3.6717298375561347,
+  "evaluation_csv": "random_baseline_episodes.csv"
+}

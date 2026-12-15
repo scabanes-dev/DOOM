@@ -1,0 +1,9 @@
+{
+  "checkpoint": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\cnn_sweeps\\cnn_architecture_sweep_20261213_022542_853283\\runs\\ppo\\ppo_20261213_081924_863291_seed0\\checkpoint",
+  "episodes": 10,
+  "seed": 100,
+  "mean_return": 15.8,
+  "std_return": 5.775811631277461,
+  "mean_episode_length": 191,
+  "episode_csv": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\cnn_sweeps\\cnn_architecture_sweep_20261213_022542_853283\\runs\\ppo\\ppo_20261213_081924_863291_seed0\\greedy_evaluation.csv"
+}

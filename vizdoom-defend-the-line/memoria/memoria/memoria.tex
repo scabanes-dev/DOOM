@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{graphicx}
+\graphicspath{{../results/figures/}{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ============================================================================
+% Macro de ayuda para ir rellenando la memoria.
+% Cuando termines de redactar un apartado, borra el bloque \ayuda{...}
+% correspondiente (o redefine \ayuda a vacío antes de la entrega final).
+% ============================================================================
+\definecolor{colordqn}{HTML}{00639B}
+\definecolor{colordueling}{HTML}{BD4F00}
+\definecolor{colorppo}{HTML}{1C8266}
+\definecolor{colorrainbow}{HTML}{9B477D}
+\definecolor{colorrandom}{HTML}{4B5259}
+\definecolor{ayudabg}{RGB}{244,247,249}
+\definecolor{ayudaborder}{HTML}{00639B}
+\newcommand{\ayuda}[2]{%
+    \par\vspace{0.4em}%
+    \noindent\fcolorbox{ayudaborder}{ayudabg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \small\textbf{\color{ayudaborder}[Guía para redactar — #1]} #2%
+        }%
+    }%
+    \par\vspace{0.5em}%
+}
+% Para ocultar todas las ayudas al compilar la versión final, descomenta:
+% \renewcommand{\ayuda}[2]{}
+
+\begin{document}
+
+% ============================================================================
+% PORTADA (no cuenta en el límite de 6-10 páginas)
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\Large Universidad Miguel Hernández de Elche\par}
+    \vspace{0.3cm}
+    {\large Grado en Ciencia de Datos e Inteligencia Artificial\par}
+    {\large Introducción a la Inteligencia Artificial · Curso 2026/27\par}
+
+    \vspace{2.5cm}
+    {\Huge\bfseries Aprendizaje por refuerzo profundo visual en ViZDoom: \textit{Defend the Line}\par}
+    \vspace{0.6cm}
+    {\Large Comparativa experimental entre DQN, Dueling DQN, PPO, Rainbow y un baseline aleatorio\par}
+
+    \vspace{2.5cm}
+    \begin{tabular}{rl}
+        \textbf{Autor:} & Salvador Cabanes Sempere \\
+        \textbf{Repositorio público:} & \url{https://github.com/scabanes-dev/DOOM} \\
+        \textbf{Entorno:} & \texttt{VizdoomDefendLine-v1} (Gymnasium + ViZDoom) \\
+        \textbf{Fecha de entrega:} & 18 de diciembre de 2026 \\
+    \end{tabular}
+
+    \vfill
+\end{titlepage}
+
+% ============================================================================
+% CUERPO PRINCIPAL: MÁXIMO 6-10 PÁGINAS (sin contar portada, referencias y anexos)
+% ============================================================================
+\setcounter{page}{1}
+
+% ----------------------------------------------------------------------------
+\section{Introducción}
+% ----------------------------------------------------------------------------
+
+En los entornos habituales de introducción al aprendizaje por refuerzo (como rejillas tabulares o problemas con pocas variables de estado), el agente recibe una representación compacta y exacta del entorno. Sin embargo, en problemas reales de control autónomo las decisiones suelen tomarse a partir de observaciones sensoriales de alta dimensión. El escenario \textit{Defend the Line} de ViZDoom (\texttt{VizdoomDefendLine-v1}) traslada este reto a un entorno visual en primera persona: el agente debe girar y disparar contra oleadas de enemigos usando únicamente fotogramas en crudo (\textit{pixels-to-actions}), sin acceso directo a sus coordenadas ni a la posición de los rivales.
+
+Este problema permite comprobar hasta qué punto algoritmos basados en valor y métodos de gradiente de política aprenden comportamientos reactivos estables bajo un presupuesto acotado de interacción ($50.000$ pasos). Frente a entornos más simples, \textit{Defend the Line} introduce tres dificultades prácticas: la extracción de características espaciales mediante redes convolucionales (CNN), la necesidad de capturar movimiento y dirección apilando varios fotogramas consecutivos, y una varianza notable entre ejecuciones cuando la exploración no se controla bien.
+
+Para abordar el problema, en este trabajo se formula el escenario como un Proceso de Decisión de Markov (MDP) y se implementan desde cero en PyTorch dos métodos basados en valor: \textbf{DQN} y \textbf{Dueling DQN}, comparados frente a un \textbf{baseline aleatorio}. Como ampliación experimental, se evalúan también \textbf{PPO} y \textbf{Rainbow} mediante Ray RLlib. Todas las decisiones de diseño se apoyan en barridos previos de hiperparámetros y arquitectura CNN, múltiples semillas de entrenamiento y una evaluación separada en modo voraz ($\varepsilon = 0$).
+
+
+% ----------------------------------------------------------------------------
+\section{Entorno y formulación como MDP}
+% ----------------------------------------------------------------------------
+
+En \textit{Defend the Line} (\texttt{VizdoomDefendLine-v1}, con dificultad por defecto \texttt{doom\_skill=3}), el agente debe girar y disparar contra oleadas de enemigos a partir de observaciones visuales en primera persona, sin acceso a las variables internas del simulador ni a las coordenadas de los rivales. Dado que una imagen individual no basta para inferir el desplazamiento de los adversarios, el problema se formula como un Proceso de Decisión de Markov (MDP) definido por la tupla $\mathcal{M} = (\mathcal{S}, \mathcal{A}, P, R, \gamma)$, aproximando la historia temporal mediante el apilado de fotogramas:
+
+\begin{itemize}
+    \item \textbf{Transiciones ($P(s' \mid s, a)$):} Son estocásticas y vienen determinadas por el motor de ViZDoom y la configuración de \texttt{defend\_the\_line.cfg}. Para reducir el coste computacional y evitar decisiones redundantes entre fotogramas consecutivos, se aplica repetición de acciones con \texttt{frame\_skip=4}, de modo que cada acción elegida se mantiene durante $4$ tics del simulador antes de devolver la siguiente observación.
+
+    \item \textbf{Espacio de estados ($\mathcal{S}$):} Una única imagen estática no permite saber hacia dónde ni a qué velocidad se desplazan los enemigos, lo que incumple la propiedad de Markov. Para incorporar esa información temporal, el envoltorio propio \texttt{ScreenStack} (\texttt{gym.Wrapper}) apila los últimos $4$ fotogramas procesados (equivalentes a $16$ tics de juego). En cada paso, la captura cruda del simulador (\texttt{observation["screen"]}) se convierte a escala de grises y se redimensiona mediante interpolación bilineal a $84 \times 84$ píxeles. Al iniciar un episodio (\texttt{reset}), como aún no hay historial previo, ese primer fotograma se repite cuatro veces para completar la pila inicial; en los pasos siguientes, cada imagen nueva reemplaza a la más antigua. El estado resultante es un tensor \texttt{uint8} de forma $(4, 84, 84)$ con valores en $[0, 255]$, que se normaliza al intervalo $[0, 1]$ dentro de las redes neuronales.
+
+    \item \textbf{Espacio de acciones ($\mathcal{A}$):} El escenario habilita tres botones de control (\texttt{TURN\_LEFT}, \texttt{TURN\_RIGHT} y \texttt{ATTACK}). Al instanciar el entorno con \texttt{max\_buttons\_pressed=3}, el envoltorio de Gymnasium convierte las pulsaciones en un espacio discreto de $|\mathcal{A}| = 8$ acciones, correspondientes a todas las combinaciones posibles de estos botones.
+
+    \item \textbf{Función de recompensa ($R(s, a, s')$):} Se emplea exclusivamente la recompensa original de \texttt{defend\_the\_line.cfg}, sin \textit{reward shaping}: el agente recibe $+1$ por cada enemigo abatido y una penalización de $-1$ al morir (\texttt{death\_penalty=1}, cuando la salud llega a cero).
+
+    \item \textbf{Factor de descuento ($\gamma$):} Pondera las recompensas futuras frente a las inmediatas y se ajustó mediante el barrido previo para cada algoritmo: $\gamma = 0,99$ en DQN, $\gamma = 0,90$ en Dueling DQN y PPO, y $\gamma = 0,999$ en Rainbow.
+\end{itemize}
+
+En Gymnasium, un episodio puede concluir por dos motivos distintos: porque el agente alcanza un estado terminal propio del problema (\texttt{terminated}) o porque se interrumpe externamente al superar un límite de pasos (\texttt{truncated}). En este entorno, ni \texttt{defend\_the\_line.cfg} impone un límite temporal ni Gymnasium aplica un envoltorio de corte (\texttt{max\_episode\_steps=None}), por lo que \texttt{truncated} nunca llega a activarse y todos los episodios finalizan únicamente cuando el agente muere al agotar su salud (\texttt{terminated=True}). Aun así, dado que \texttt{step()} devuelve siempre ambas señales, nuestros bucles de DQN y Dueling DQN las gestionan por separado: aunque cualquiera de las dos obliga a reiniciar el entorno para empezar una nueva partida, al calcular el objetivo de Bellman solo se multiplica la recompensa futura estimada por $(1 - \texttt{terminated})$. De este modo, el valor futuro únicamente se anula cuando el agente muere, evitando que un eventual corte por tiempo haga creer a la red que seguir vivo al agotarse el límite tiene valor cero. Por último, la \textbf{tasa de éxito} no es aplicable al tratarse de una tarea de supervivencia continua sin condición binaria de victoria, evaluándose el desempeño mediante el retorno acumulado.
+
+
+
+% ----------------------------------------------------------------------------
+\section{Métodos}
+% ----------------------------------------------------------------------------
+\label{sec:metodos}
+
+Con el objetivo de contrastar distintos paradigmas de aprendizaje por refuerzo profundo sobre la representación visual apilada ($4 \times 84 \times 84$, normalizada en $[0, 1]$) y el espacio de $|\mathcal{A}| = 8$ acciones discretas descritos previamente, se evaluaron cuatro algoritmos representativos de tres familias metodológicas: aprendizaje basado en valor escalar (DQN y Dueling DQN, implementados en PyTorch), gradiente de política \textit{actor-critic} (PPO, configurado en RLlib) y aprendizaje por valor distribucional (Rainbow, configurado en RLlib). Las topologías convolucionales y los hiperparámetros de optimización específicos de cada modelo se detallan en la Sección~\ref{sec:diseno_experimental}.
+
+\subsection{Algoritmos basados en valor en PyTorch: DQN y Dueling DQN}
+\label{subsec:valor_pytorch}
+
+Los métodos basados en valor aproximan directamente la función óptima de acción-valor $Q^*(s, a)$, a partir de la cual se deriva una política seleccionando la acción de mayor retorno esperado:
+
+\begin{itemize}
+    \item \textbf{DQN (\textit{Deep Q-Network}):} Parametriza $Q_\theta(s, a)$ mediante un codificador convolucional con activaciones ReLU seguido de una capa densa oculta y una proyección lineal de salida hacia los $8$ valores acción-valor. Frente al \textit{Q-learning} tabular clásico, DQN incorpora dos mecanismos fundamentales para estabilizar el aprendizaje sobre entradas visuales de alta dimensión:\\
+    \quad (i) una memoria de repetición de experiencias (\textit{experience replay}) que rompe la correlación temporal entre transiciones consecutivas mediante muestreo aleatorio, y\\
+    \quad (ii) una red objetivo periódicamente congelada ($Q_{\theta^-}$) que evita oscilaciones durante la actualización de los objetivos de Bellman.
+    \item \textbf{Dueling DQN:} Mantiene el esquema \textit{off-policy} con memoria de repetición y red objetivo de DQN, pero modifica la cabeza de decisión para desacoplar la calidad intrínseca de un estado de la relevancia relativa de cada acción. Tras el extractor convolucional con activaciones ReLU, el vector aplanado se bifurca en dos ramas densas paralelas que estiman por separado el valor escalar del estado $V_\theta(s)$ y la ventaja de cada acción $A_\theta(s, a)$, combinándose mediante sustracción de la ventaja media para garantizar la identificabilidad de $V_\theta$:
+    \begin{equation}
+        Q_\theta(s, a) = V_\theta(s) + \left( A_\theta(s, a) - \frac{1}{|\mathcal{A}|} \sum_{a' \in \mathcal{A}} A_\theta(s, a') \right).
+        \label{eq:dueling_q}
+    \end{equation}
+    Esta descomposición permite generalizar el valor de los estados sin necesidad de evaluar exhaustivamente cada acción en todos ellos, acelerando el aprendizaje cuando distintas acciones producen consecuencias similares.
+\end{itemize}
+
+En ambas implementaciones, las transiciones $(s_t, a_t, r_t, s_{t+1}, d_t)$ —donde $d_t \in \{0, 1\}$ indica la finalización del episodio— se almacenan en un \textit{replay buffer} circular uniforme de capacidad $5\,000$. Tras acumular $1\,000$ pasos iniciales de calentamiento, se realizan actualizaciones de gradiente muestreando minilotes aleatorios de tamaño $B = 128$ y minimizando el error cuadrático medio respecto al objetivo de Bellman:
+\begin{equation}
+    \mathcal{L}(\theta) = \mathbb{E}_{(s_t, a_t, r_t, s_{t+1}, d_t) \sim \mathcal{D}} \left[ \left( y_t - Q_\theta(s_t, a_t) \right)^2 \right], \quad y_t = r_t + \gamma \max_{a' \in \mathcal{A}} Q_{\theta^-}(s_{t+1}, a') \cdot (1 - d_t).
+    \label{eq:bellman_loss}
+\end{equation}
+La optimización se realiza mediante Adam con sincronización exacta de la red objetivo ($\theta^- \leftarrow \theta$) cada $1\,000$ pasos. La exploración sigue una política $\varepsilon$-voraz con decaimiento lineal desde $\varepsilon = 1{,}0$ hasta $\varepsilon = 0{,}05$ durante los primeros $40\,000$ pasos.
+
+\subsection{Algoritmos de referencia en RLlib: PPO y Rainbow}
+\label{subsec:referencia_rllib}
+
+Como referencias externas de gradiente de política y aprendizaje por valor distribucional se configuraron dos agentes en RLlib:
+
+\begin{itemize}
+    \item \textbf{PPO (\textit{Proximal Policy Optimization}):} Pertenece al paradigma \textit{on-policy} de gradiente de política con arquitectura \textit{actor-critic}, donde una red neuronal compartida parametriza directamente una política estocástica $\pi_\theta(a \mid s)$ (actor) junto con una función de valor de estado $V_\theta(s)$ (crítico) empleada para estimar las ventajas $\hat{A}_t$. A diferencia de los métodos basados en valor —que derivan la política de forma indirecta maximizando valores $Q$—, PPO optimiza directamente las probabilidades de acción y permite realizar múltiples épocas de actualización sobre cada lote recolectado. Frente a algoritmos previos de gradiente de política como REINFORCE o TRPO, introduce una función objetivo sustituta con recorte que acota el cociente de probabilidad $r_t(\theta) = \pi_\theta(a_t \mid s_t) / \pi_{\theta_{\mathrm{old}}}(a_t \mid s_t)$:
+    \begin{equation}
+        \mathcal{L}^{\mathrm{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left( r_t(\theta)\hat{A}_t, \; \mathrm{clip}\left(r_t(\theta), 1 - \epsilon_{\mathrm{clip}}, 1 + \epsilon_{\mathrm{clip}}\right)\hat{A}_t \right) \right],
+        \label{eq:ppo_clip}
+    \end{equation}
+    evitando actualizaciones destructivas de la política sin requerir optimización de segundo orden. En nuestra configuración, recolecta fragmentos de trayectoria de $128$ pasos hasta reunir lotes de $512$ transiciones, ejecuta $10$ épocas de optimización con minilotes de $128$, fija $\epsilon_{\mathrm{clip}} = 0{,}2$ y añade regularización por entropía con coeficiente $c_{\mathrm{ent}} = 0{,}01$ para sostener la exploración.
+
+    \item \textbf{Rainbow:} Representa el paradigma \textit{off-policy} de aprendizaje por valor distribucional al unificar en un único agente seis mejoras independientes sobre DQN. Su aportación central frente a DQN y Dueling DQN es sustituir la estimación del valor esperado escalar $\mathbb{E}[Z(s, a)] = Q(s, a)$ por el aprendizaje distribucional \textbf{C51}, que modela la distribución completa de retornos futuros sobre un soporte discreto de $51$ átomos en $[V_{\min}, V_{\max}]$, capturando la incertidumbre y multimodalidad del entorno. A ello integra cinco extensiones complementarias:\\
+    \quad (i) \textbf{Double Q-learning}, que desacopla la selección y la evaluación de acciones para reducir el sesgo de sobreestimación;\\
+    \quad (ii) arquitectura \textbf{Dueling};\\
+    \quad (iii) \textbf{retornos multipaso} ($n = 3$) para propagar recompensas con mayor rapidez;\\
+    \quad (iv) \textbf{Prioritized Experience Replay} (PER, capacidad $50\,000$, $\alpha = 0{,}6$, $\beta = 0{,}4$), que prioriza el muestreo de transiciones con mayor error de Bellman; y\\
+    \quad (v) \textbf{Noisy Nets}, que reemplaza la exploración $\varepsilon$-voraz aleatoria por ruido paramétrico aprendido en las capas densas.\\
+    Entrena con minilotes de tamaño $32$ tras $1\,000$ pasos iniciales (fragmentos de longitud $4$) y sincroniza la red objetivo cada $1\,000$ pasos.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\section{Diseño experimental}
+% ----------------------------------------------------------------------------
+
+\label{sec:diseno_experimental}
+
+Todo el flujo experimental se diseñó bajo un protocolo reproducible controlado de forma declarativa mediante ficheros YAML almacenados en el directorio \texttt{configs/}, fijando explícitamente las semillas aleatorias en el entorno de simulación, NumPy y PyTorch en cada ejecución. Todos los entrenamientos y evaluaciones se ejecutaron en una estación de trabajo con sistema operativo Windows, Python~3.11.9 y una GPU NVIDIA GeForce GTX~1060 de 6\,GB con soporte CUDA (configurada como \texttt{cuda:0} en RLlib).
+
+El estudio se estructuró en tres fases secuenciales: dos etapas previas de calibración con presupuesto reducido ($10\,000$ pasos por corrida) y una fase final de evaluación comparativa ($50\,000$ pasos por corrida).
+
+\subsection{Fase 1: Barrido de hiperparámetros}
+\label{subsec:fase1_hiperparametros}
+
+Partiendo de una arquitectura convolucional base (\texttt{[(32, 8, 4), (64, 4, 2), (64, 3, 1)]} con capa densa de $512$ unidades), se realizó una búsqueda exhaustiva en rejilla ($5 \times 5$) sobre la tasa de aprendizaje $\eta \in \{10^{-5}, 5\times 10^{-5}, 10^{-4}, 5\times 10^{-4}, 10^{-3}\}$ y el factor de descuento $\gamma \in \{0{,}90, 0{,}95, 0{,}99, 0{,}995, 0{,}999\}$. Cada combinación se entrenó durante $10\,000$ pasos en tres semillas independientes ($\{0, 1, 2\}$), totalizando $150$ corridas para los modelos en PyTorch (\texttt{configs/sweep.yaml}) y $150$ corridas para los modelos en RLlib (\texttt{configs/sweep\_rllib.yaml}).
+
+Para seleccionar el par $(\eta, \gamma)$ óptimo de cada algoritmo se utilizó la media del retorno acumulado entre las tres semillas, calculada sobre los últimos $10$ episodios completos de entrenamiento en DQN y Dueling DQN, y sobre las últimas $10$ iteraciones de entrenamiento en PPO y Rainbow.
+
+\subsection{Fase 2: Barrido ortogonal de arquitectura CNN y soporte C51}
+\label{subsec:fase2_arquitectura}
+
+Una vez fijados los mejores hiperparámetros de optimización por algoritmo, se evaluó la sensibilidad respecto a la topología de la red neuronal mediante un diseño ortogonal equilibrado $L_9$ (\texttt{configs/cnn\_architecture\_sweep.yaml}). Se definieron nueve arquitecturas candidatas por algoritmo combinando cuatro factores de tres niveles:
+\begin{itemize}
+    \item \textbf{Profundidad convolucional:} $2$, $3$ o $4$ capas.
+    \item \textbf{Multiplicador de canales:} $0{,}5\times$, $1\times$ o $2\times$ aplicado sobre la secuencia base $[32, 64, 64, 64]$.
+    \item \textbf{Geometría de \textit{kernels} y \textit{strides}:} perfiles \texttt{[(8, 4), (4, 2), (3, 1), (3, 1)]}, \texttt{[(6, 3), (4, 2), (3, 1), (3, 1)]} y \texttt{[(8, 4), (3, 2), (3, 1), (3, 1)]}.
+    \item \textbf{Anchura de la capa densa:} $256$, $512$ o $1024$ unidades.
+\end{itemize}
+Las $108$ corridas resultantes ($4$ algoritmos $\times$ $9$ arquitecturas $\times$ $3$ semillas) se entrenaron durante $10\,000$ pasos y se evaluaron en modo voraz (\textit{greedy}) durante $10$ episodios con semilla fija ($100$) para determinar la topología definitiva de cada modelo. De forma complementaria, se realizó un análisis de sensibilidad sobre el soporte distribucional $[V_{\min}, V_{\max}]$ de Rainbow evaluando los intervalos $[-100, 100]$, $[-50, 50]$ y $[-25, 50]$ (\texttt{configs/rainbow\_support\_sweep.yaml}), seleccionando $[-100, 100]$.
+
+\subsection{Fase 3: Comparación final y protocolo de evaluación}
+\label{subsec:fase3_comparacion}
+
+En la fase de evaluación comparativa (\texttt{configs/final\_model\_comparison.yaml}), cada algoritmo se entrenó desde cero bajo un criterio de parada por presupuesto fijo preestablecido de $50\,000$ pasos del entorno, replicando cada experimento en tres semillas de entrenamiento ($\{0, 1, 2\}$). La Tabla~\ref{tab:config_final} consolida las arquitecturas convolucionales e hiperparámetros seleccionados tras las Fases~1 y~2 para esta comparativa.
+
+Una vez finalizado cada entrenamiento, el \textit{checkpoint} resultante se evaluó en un proceso separado en modo estrictamente determinista (política voraz con $\varepsilon = 0$) durante $50$ episodios con semillas de entorno consecutivas ($200\text{--}249$). Con el fin de garantizar una comparación homogénea y establecer una cota inferior de referencia, se evaluó también un agente aleatorio sin entrenamiento (\textit{Random baseline}) sobre exactamente los mismos $50$ episodios ($200\text{--}249$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Arquitecturas convolucionales e hiperparámetros definitivos seleccionados para la comparativa final.}
+    \label{tab:config_final}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lcccc}
+        \hline
+        \textbf{Parámetro} & \textbf{DQN} & \textbf{Dueling DQN} & \textbf{PPO} & \textbf{Rainbow} \\
+        \hline
+        Marco & PyTorch & PyTorch & RLlib & RLlib \\
+        Filtros CNN $(c, k, s)$ &
+            \begin{tabular}{@{}c@{}}\texttt{(32,8,4), (64,3,2),}\\\texttt{(64,3,1), (64,3,1)}\end{tabular} &
+            \begin{tabular}{@{}c@{}}\texttt{(64,8,4), (128,3,2),}\\\texttt{(128,3,1)}\end{tabular} &
+            \texttt{(32,6,3), (64,4,2)} &
+            \begin{tabular}{@{}c@{}}\texttt{(64,8,4), (128,3,2),}\\\texttt{(128,3,1)}\end{tabular} \\
+        Capa densa & $256$ & $1024$ & $1024$ & $1024$ \\
+        Tasa aprendizaje ($\eta$) & $5 \times 10^{-5}$ & $5 \times 10^{-5}$ & $5 \times 10^{-4}$ & $5 \times 10^{-5}$ \\
+        Descuento ($\gamma$) & $0{,}99$ & $0{,}90$ & $0{,}90$ & $0{,}999$ \\
+        Tamaño de lote & $128$ & $128$ & $512$ (mini: $128$) & $32$ \\
+        Capacidad \textit{buffer} & $5\,000$ & $5\,000$ & --- (\textit{on-policy}) & $50\,000$ (PER) \\
+        Inicio aprendizaje & $1\,000$ pasos & $1\,000$ pasos & Inmediato & $1\,000$ pasos \\
+        Act. red objetivo & Cada $1\,000$ pasos & Cada $1\,000$ pasos & --- & Cada $1\,000$ pasos \\
+        Mecanismos extra &
+            \begin{tabular}{@{}c@{}}$\varepsilon: 1{,}0 \rightarrow 0{,}05$\\($40\,000$ pasos)\end{tabular} &
+            \begin{tabular}{@{}c@{}}$\varepsilon: 1{,}0 \rightarrow 0{,}05$\\($40\,000$ pasos)\end{tabular} &
+            \begin{tabular}{@{}c@{}}$\epsilon_{\mathrm{clip}} = 0{,}2$, $10$ épocas,\\$c_{\mathrm{ent}} = 0{,}01$\end{tabular} &
+            \begin{tabular}{@{}c@{}}Double, Dueling, Noisy,\\$n = 3$, C51 ($51$), PER\end{tabular} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Métricas de evaluación y consideraciones metodológicas}
+\label{subsec:metricas_limitaciones}
+
+La métrica principal de desempeño es el retorno medio acumulado durante los $50$ episodios de evaluación voraz, acompañado de su desviación estándar entre semillas de entrenamiento y entre episodios de evaluación, así como del tiempo de cómputo en GPU. Respecto a las métricas secundarias habituales en aprendizaje por refuerzo, se establecen dos precisiones metodológicas:
+\begin{itemize}
+    \item \textbf{Eficiencia de muestras:} Se declara explícitamente la limitación de que no se fijó un umbral objetivo de retorno con anterioridad a la ejecución de los experimentos. En consecuencia, la velocidad de aprendizaje se reporta por separado mediante un análisis retrospectivo de carácter exploratorio, definido como el número de pasos necesarios para alcanzar un retorno medio $\ge 15$ sostenido durante dos bloques consecutivos de $5\,000$ pasos.
+    \item \textbf{Tasa de éxito:} Esta métrica resulta no aplicable por diseño del propio escenario (\texttt{VizdoomDefendLine-v1}), dado que el entorno carece de una condición binaria de victoria y el episodio prosigue indefinidamente acumulando recompensas por enemigo abatido hasta que se agota la salud del agente o se alcanza el límite temporal de truncamiento.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\section{Resultados}
+\label{sec:resultados}
+% ----------------------------------------------------------------------------
+
+A continuación se presentan los resultados obtenidos en las etapas previas de calibración, la evolución del aprendizaje durante el entrenamiento y la evaluación comparativa final sobre el presupuesto de $50.000$ pasos.
+
+\subsection{Calibración previa: barridos de hiperparámetros y arquitectura CNN}
+\label{subsec:resultados_calibracion}
+
+En la Fase~1 ($10.000$ pasos por corrida en tres semillas), el barrido en rejilla $5 \times 5$ evidenció comportamientos diferenciados entre familias algorítmicas. Tal como muestra la Figura~\ref{fig:barrido_dqn_dueling}, los agentes basados en valor implementados en PyTorch obtuvieron su mejor desempeño con una tasa de aprendizaje conservadora ($\texttt{lr} = 5\cdot 10^{-5}$): DQN alcanzó su máximo retorno medio de calibración con $\gamma = 0.99$ ($14.10 \pm 0.98$, frente a un mínimo de $10.10$ en la rejilla), mientras que Dueling DQN mostró un rendimiento más homogéneo en torno a $\texttt{lr} = 5\cdot 10^{-5}$ y alcanzó su mejor registro con $\gamma = 0.90$ ($13.83 \pm 0.91$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{barrido_dqn_dueling.pdf}
+    \caption{Mapa de calor del barrido de hiperparámetros (\texttt{learning\_rate} $\times \gamma$) a $10.000$ pasos y 3 semillas para DQN y Dueling DQN. El recuadro destacado marca la configuración seleccionada en cada algoritmo.}
+    \label{fig:barrido_dqn_dueling}
+\end{figure}
+
+Por su parte, la Figura~\ref{fig:barrido_ppo_rainbow} recoge los mapas de calor correspondientes a los agentes configurados en Ray RLlib. PPO requirió una tasa de aprendizaje un orden de magnitud superior ($\texttt{lr} = 5\cdot 10^{-4}$) combinada con un factor de descuento corto ($\gamma = 0.90$) para maximizar su retorno medio en el horizonte de $10.000$ pasos ($15.14 \pm 4.60$), sufriendo caídas acusadas con tasas muy bajas ($\texttt{lr} = 10^{-5}$). En contraste, Rainbow obtuvo su mejor resultado con $\texttt{lr} = 5\cdot 10^{-5}$ y $\gamma = 0.999$ ($7.91 \pm 0.95$). En el barrido complementario de sensibilidad del soporte distribucional C51 sobre $[-100, 100]$, $[-50, 50]$ y $[-25, 50]$, los retornos medios fueron muy próximos ($7.10 \pm 1.95$, $7.41 \pm 3.81$ y $7.31 \pm 2.84$, respectivamente), por lo que se mantuvo $[-100, 100]$ al presentar la menor desviación típica entre semillas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\linewidth]{barrido_ppo_rainbow.pdf}
+    \caption{Mapa de calor del barrido de hiperparámetros (\texttt{learning\_rate} $\times \gamma$) con Ray RLlib a $10.000$ pasos y 3 semillas para PPO y Rainbow. El recuadro destacado marca la combinación seleccionada.}
+    \label{fig:barrido_ppo_rainbow}
+\end{figure}
+
+En la Fase~2 (diseño ortogonal $L_9$ de arquitecturas CNN a $10.000$ pasos con evaluación \textit{greedy} de $10$ episodios), todas las familias superaron a la topología base (\texttt{cnn\_01}): DQN seleccionó \texttt{cnn\_07} ($19.60$ frente a $18.37$ en \texttt{cnn\_01}), Dueling DQN y Rainbow seleccionaron \texttt{cnn\_03} ($21.17$ frente a $19.07$ y $10.93$ frente a $8.50$, respectivamente) y PPO seleccionó \texttt{cnn\_04} ($18.03$ frente a $15.00$).
+
+\subsection{Dinámica de aprendizaje durante el entrenamiento}
+\label{subsec:dinamica_entrenamiento}
+
+La Figura~\ref{fig:curvas_principales} compara la evolución del retorno durante los $50.000$ pasos de entrenamiento entre las dos implementaciones propias en PyTorch y la referencia fija del agente aleatorio ($7.72$). Ambos agentes parten de valores iniciales próximos al nivel aleatorio (en torno a $8\text{--}10$ puntos en los primeros episodios, cuando $\varepsilon \approx 1$), pero divergen progresivamente a partir de los primeros $10.000$ pasos: Dueling DQN asciende de forma sostenida hasta estabilizarse por encima de los $20$ puntos en el tramo final con una banda de dispersión estrecha entre semillas, mientras que DQN presenta una pendiente más moderada (cerrando en torno a $16\text{--}17$ puntos de entrenamiento) y mayor variabilidad entre réplicas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{curvas_dqn_dueling_baseline.pdf}
+    \caption{Curvas de aprendizaje durante el entrenamiento (media y $\pm 1$ desviación típica entre 3 semillas; media móvil de 20 episodios) para DQN y Dueling DQN frente a la referencia fija del baseline aleatorio (50 episodios de evaluación).}
+    \label{fig:curvas_principales}
+\end{figure}
+
+Al incorporar los dos algoritmos de referencia de RLlib en la Figura~\ref{fig:curvas_todos}, se observa que PPO exhibe el ascenso más rápido en los primeros $15.000\text{--}20.000$ pasos, alcanzando la meseta superior de rendimiento (en torno a $21$ puntos) junto con Dueling DQN y manteniendo esa cota durante la segunda mitad del entrenamiento. Por el contrario, Rainbow muestra una progresión mucho más lenta: aunque supera de manera consistente al \textit{baseline} aleatorio a partir de los $15.000$ pasos, su curva permanece acotada en torno a $10\text{--}12$ puntos hasta el final del presupuesto de $50.000$ pasos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{curvas_todos_modelos.pdf}
+    \caption{Comparativa ampliada de curvas de entrenamiento para los cuatro algoritmos (3 semillas por método; media móvil de 20 episodios en DQN/Dueling y de 5 iteraciones RLlib en PPO/Rainbow) frente al baseline aleatorio.}
+    \label{fig:curvas_todos}
+\end{figure}
+
+\subsection{Evaluación comparativa final y eficiencia de muestras}
+\label{subsec:evaluacion_final_resultados}
+
+La Figura~\ref{fig:eval_greedy} y la Tabla~\ref{tab:metricas_finales} resumen el desempeño en la evaluación separada en modo determinista (\textit{greedy}, $\varepsilon = 0$) sobre los $50$ episodios comunes (semillas $200\text{--}249$). Los cuatro métodos superan al agente aleatorio ($7.72 \pm 3.67$), pero se agrupan en dos niveles claramente diferenciados:
+
+\begin{itemize}
+    \item \textbf{Grupo de mayor rendimiento (Dueling DQN y PPO):} Dueling DQN ($21.46 \pm 0.68$; semillas: $20.84$, $21.36$ y $22.18$) y PPO ($21.45 \pm 0.24$; semillas: $21.68$, $21.48$ y $21.20$) logran un retorno medio prácticamente idéntico, mejorando en un $+178.0\%$ al \textit{baseline} aleatorio y en un $+47.1\%$ a DQN estándar. Ambos destacan además por su alta reproducibilidad entre semillas, especialmente PPO ($\text{DE} = 0.24$).
+    \item \textbf{Grupo intermedio (DQN y Rainbow):} DQN alcanza $14.59 \pm 3.81$ ($+89.0\%$ sobre aleatorio), pero sufre una notable dispersión entre semillas (oscilando entre $11.36$ en la semilla $0$ y $18.80$ en la semilla $1$). Rainbow obtiene $11.62 \pm 1.60$ ($+50.5\%$ sobre aleatorio; semillas: $13.40$, $10.30$ y $11.16$), situándose por debajo de DQN en este régimen de interacción.
+\end{itemize}
+
+Respecto a la variabilidad intra-episodio (DE media entre los $50$ episodios de evaluación), los valores se sitúan entre $3.50$ (Rainbow) y $5.10$ (Dueling DQN), reflejando la estocasticidad propia de la aparición de enemigos en el escenario. En cuanto al coste computacional sobre la GPU NVIDIA GTX~1060, PPO resultó el modelo más rápido ($44.1 \pm 1.1\text{ min}$ por corrida), seguido de DQN ($52.0 \pm 21.7\text{ min}$) y Dueling DQN ($79.7 \pm 1.5\text{ min}$), mientras que Rainbow requirió $135.2 \pm 25.4\text{ min}$ ($3.07\times$ el tiempo de PPO).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{evaluacion_final_greedy.pdf}
+    \caption{Retorno medio en evaluación greedy ($\varepsilon = 0$, 50 episodios por checkpoint, semillas $200$–$249$). Las barras de error muestran $\pm 1$ DE entre las 3 semillas de entrenamiento (y entre episodios en el baseline aleatorio).}
+    \label{fig:eval_greedy}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Tabla final de métricas de evaluación separada (50 episodios greedy, semillas $200$–$249$), coste computacional (NVIDIA GTX 1060 6\,GB, CUDA) e hiperparámetros seleccionados.}
+    \label{tab:metricas_finales}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        \textbf{Método} & \textbf{Retorno greedy} & \textbf{DE media} & \textbf{Tiempo} & \textbf{\texttt{lr}} & \textbf{$\gamma$} & \textbf{CNN} \\
+         & (media $\pm$ DE seeds) & (episodios) & (min/seed) & & & (sel. L9) \\
+        \midrule
+        DQN & $14.59 \pm 3.81$ & $4.87$ & $52.0 \pm 21.7$ & $5\cdot 10^{-5}$ & $0.99$ & \texttt{cnn\_07} \\
+        Dueling DQN & $\mathbf{21.46 \pm 0.68}$ & $5.10$ & $79.7 \pm 1.5$ & $5\cdot 10^{-5}$ & $0.90$ & \texttt{cnn\_03} \\
+        PPO & $21.45 \pm 0.24$ & $4.79$ & $44.1 \pm 1.1$ & $5\cdot 10^{-4}$ & $0.90$ & \texttt{cnn\_04} \\
+        Rainbow & $11.62 \pm 1.60$ & $3.50$ & $135.2 \pm 25.4$ & $5\cdot 10^{-5}$ & $0.999$ & \texttt{cnn\_03} \\
+        Random baseline & $7.72$ & $3.67$ & — & — & — & — \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Finalmente, la Tabla~\ref{tab:eficiencia_muestras} recoge el análisis exploratorio \textit{post-hoc} de eficiencia de muestras (pasos necesarios para sostener un retorno medio $\ge 15$ en dos bloques consecutivos de $5.000$ pasos). PPO alcanzó dicho umbral en las tres semillas con una media de $16.667 \pm 2.887$ pasos, seguido de Dueling DQN, que también lo superó en las tres semillas con $25.000 \pm 5.000$ pasos. DQN únicamente lo alcanzó en dos de las tres réplicas ($30.000 \pm 14.142$ pasos; la semilla $1$ no llegó a sostenerlo durante entrenamiento pese a alcanzar $18.80$ en evaluación \textit{greedy}), mientras que Rainbow no alcanzó el criterio en ninguna de sus ejecuciones dentro del límite de $50.000$ pasos.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Análisis retrospectivo (exploratorio) de eficiencia de muestras: pasos hasta sostener retorno medio $\ge 15$ durante 2 bloques consecutivos de $5.000$ pasos. Este umbral no se prefijó antes de entrenar.}
+    \label{tab:eficiencia_muestras}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Método} & \textbf{Pasos hasta umbral} & \textbf{Seeds que lo} & \textbf{Detalle por seed} \\
+         & (media $\pm$ DE) & \textbf{alcanzaron} & (0 / 1 / 2) \\
+        \midrule
+        DQN & $30.000 \pm 14.142$ & $2/3$ & 40k / no alc. / 20k \\
+        Dueling DQN & $25.000 \pm 5.000$ & $3/3$ & 30k / 20k / 25k \\
+        PPO & $16.667 \pm 2.887$ & $3/3$ & 20k / 15k / 15k \\
+        Rainbow & No alcanzado & $0/3$ & no alc. / no alc. / no alc. \\
+        Random baseline & No aplica & — & Sin entrenamiento \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\section{Discusión y limitaciones}
+\label{sec:discusion}
+% ----------------------------------------------------------------------------
+
+Los resultados muestran que, con un presupuesto limitado de $50.000$ pasos, tener una estimación de valor estable y aprovechar bien las muestras importa más que añadir complejidad al algoritmo.
+
+\subsection{Dueling DQN frente a DQN}
+\label{subsec:discusion_dueling_dqn}
+
+Dentro de los algoritmos implementados en PyTorch, Dueling DQN supera claramente a DQN ($21.46 \pm 0.68$ frente a $14.59 \pm 3.81$) y es mucho más estable entre semillas: sus tres corridas terminan muy cerca ($20.84$, $21.36$ y $22.18$), mientras que en DQN las semillas $0$ y $2$ se quedan en $11.36$ y $13.62$ frente a los $18.80$ de la semilla $1$.
+
+Esta diferencia se explica por dos motivos:
+\begin{itemize}
+    \item \textbf{Separación entre valor del estado y ventaja de cada acción:} En \texttt{VizdoomDefendLine-v1} hay muchos momentos en los que todas las acciones tienen un efecto parecido sobre la supervivencia (por ejemplo, cuando los enemigos aún están lejos o no hay ninguno centrado). Al separar $V_\theta(s)$ de $A_\theta(s, a)$, Dueling DQN actualiza el valor general del estado en cada paso sin necesitar haber probado todas las acciones en esa misma situación, lo que estabiliza el aprendizaje.
+    \item \textbf{Mayor capacidad de la red convolucional:} El barrido $L_9$ seleccionó para Dueling DQN la arquitectura \texttt{cnn\_03}, que duplica los canales convolucionales ($[64, 128, 128]$) y usa una capa densa de $1024$ unidades, frente a la red más pequeña de DQN (\texttt{cnn\_07}, con $[32, 64, 64, 64]$ y capa densa de $256$). Esta mayor capacidad ayuda a distinguir mejor a los enemigos lejanos en imágenes de $84 \times 84$ y reduce la dependencia de la inicialización aleatoria.
+\end{itemize}
+
+\subsection{PPO frente a los métodos basados en valor}
+\label{subsec:discusion_ppo}
+
+PPO logra prácticamente la misma puntuación media que Dueling DQN ($21.45 \pm 0.24$ frente a $21.46 \pm 0.68$), pero destaca en todos los indicadores operativos: tiene la menor varianza entre semillas ($0.24$), es el más rápido de entrenar ($44.1 \pm 1.1\text{ min}$ frente a los $79.7\text{ min}$ de Dueling DQN y $52.0\text{ min}$ de DQN) y alcanza antes el umbral retrospectivo de $15$ puntos ($16.667$ pasos de media en las tres semillas).
+
+Esto se debe a su funcionamiento \textit{on-policy} con recorte (\textit{clipping}, $\epsilon_{\mathrm{clip}} = 0.2$). Al limitar cuánto puede cambiar la política en cada actualización y reutilizar cada lote de $512$ pasos durante $10$ épocas, PPO evita los saltos bruscos habituales en métodos \textit{off-policy} cuando el \textit{replay buffer} todavía contiene transiciones malas del inicio. Además, la recolección por lotes en RLlib aprovecha mejor la GPU que el bucle paso a paso usado en PyTorch.
+
+\subsection{Por qué Rainbow rindió peor}
+\label{subsec:discusion_rainbow}
+
+Aunque combina seis mejoras sobre DQN, Rainbow obtuvo el retorno medio más bajo ($11.62 \pm 1.60$) y el mayor tiempo de entrenamiento ($135.2 \pm 25.4\text{ min}$ por semilla, más del triple que PPO). Hay tres razones principales que explican este resultado:
+\begin{enumerate}
+    \item \textbf{Presupuesto corto para tantos componentes:} Rainbow sustituye los $8$ valores $Q$ escalares por distribuciones C51 de $51$ átomos por acción ($408$ salidas), y añade \textit{Noisy Nets}, retornos multipaso ($n = 3$) y muestreo priorizado (PER). Ajustar tantas piezas a la vez necesita muchos más de $50.000$ pasos para converger.
+    \item \textbf{Tamaño del \textit{buffer}, minilote y coste por paso:} Usar un \textit{replay buffer} de $50.000$ pasos (igual que todo el entrenamiento, por lo que nunca se descartan transiciones viejas) junto con minilotes pequeños (\texttt{train\_batch\_size} $= 32$) y actualizaciones constantes de prioridades en PER encarece mucho cada paso ($135.2\text{ min}$) sin acelerar el aprendizaje.
+    \item \textbf{Poca sensibilidad al soporte C51:} En el barrido previo sobre $[-100, 100]$, $[-50, 50]$ y $[-25, 50]$ a $10.000$ pasos, las medias apenas variaron ($7.10$, $7.41$ y $7.31$) y hubo bastante ruido entre semillas. Esto indica que el rango del soporte no era el único problema, sino la falta de pasos para entrenar un modelo tan complejo.
+\end{enumerate}
+
+\subsection{Limitaciones del estudio}
+\label{subsec:limitaciones}
+
+Al interpretar estos resultados conviene tener en cuenta tres limitaciones metodológicas:
+\begin{enumerate}
+    \item \textbf{No se aísla el algoritmo de su arquitectura e hiperparámetros:} En la comparación final cada método usa su propia configuración de \texttt{lr}, $\gamma$ y red CNN (\texttt{cnn\_07}, \texttt{cnn\_03}, \texttt{cnn\_04}) elegida en los barridos a $10.000$ pasos. Por tanto, se comparan configuraciones completas ajustadas por familia y no el efecto aislado de cada algoritmo bajo una misma red.
+    \item \textbf{Definición retrospectiva y heterogénea de la eficiencia de muestras:} El umbral de retorno $\ge 15$ se fijó \textit{a posteriori} como análisis exploratorio, ya que no se definió antes de ejecutar los experimentos. Además, compara retornos de episodios con exploración $\varepsilon$-greedy en DQN y Dueling DQN frente a la métrica \texttt{episode\_return\_mean} de RLlib en PPO y Rainbow.
+    \item \textbf{La tasa de éxito no es aplicable:} En \texttt{VizdoomDefendLine-v1} no existe una condición binaria de victoria; la partida continúa sumando puntos hasta que el agente pierde toda su salud o se agota el tiempo límite, por lo que no tiene sentido medir porcentaje de éxitos.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\section{Conclusiones}
+\label{sec:conclusiones}
+% ----------------------------------------------------------------------------
+
+En el entorno visual \texttt{VizdoomDefendLine-v1} con un presupuesto de $50.000$ pasos, Dueling DQN ($21.46 \pm 0.68$) y PPO ($21.45 \pm 0.24$) resultaron ser las opciones más eficaces y estables. Ambos algoritmos casi triplican el retorno del \textit{baseline} aleatorio ($7.72$) y superan claramente tanto a DQN estándar ($14.59 \pm 3.81$) como a Rainbow ($11.62 \pm 1.60$), destacando además PPO por su mínima variabilidad entre semillas y su bajo tiempo de entrenamiento ($44.1\text{ min}$). Esto confirma que, en horizontes cortos de interacción, desacoplar el valor del estado y la ventaja o aplicar actualizaciones \textit{on-policy} con recorte resulta mucho más efectivo que añadir complejidad distribucional.
+
+A nivel metodológico, los experimentos muestran la importancia de replicar cada prueba en varias semillas —sin lo cual no se habría detectado la fuerte dispersión de DQN—, realizar barridos sistemáticos previos y evaluar siempre en modo determinista separado ($\varepsilon = 0$). Como trabajo futuro, queda pendiente entrenar Rainbow durante horizontes más largos para comprobar si logra converger con mayor volumen de datos y realizar un estudio de ablación con arquitectura CNN fija que aísle por completo el efecto de cada algoritmo.
+
+% ----------------------------------------------------------------------------
+\section{Declaración de uso de IA}
+\label{sec:declaracion_ia}
+% ----------------------------------------------------------------------------
+
+De acuerdo con las directrices de transparencia de la asignatura, durante el desarrollo del proyecto se han utilizado las siguientes herramientas de inteligencia artificial como apoyo:
+
+\begin{itemize}
+    \item \textbf{GitHub Copilot:} Utilizado para definir la estructura inicial del proyecto, asistir en la implementación del código de los experimentos y elaborar pruebas unitarias.
+    \item \textbf{Antigravity:} Empleado para la maquetación general del documento en \LaTeX{} y la limpieza y ajuste visual de las gráficas.
+    \item \textbf{Gemini:} Usado como asistente en la redacción, estructuración y revisión de los distintos apartados de la memoria, así como apoyo para dar formato en \LaTeX{} al texto y a las tablas.
+\end{itemize}
+
+% ============================================================================
+% REFERENCIAS (no cuentan en el límite de 6-10 páginas)
+% ============================================================================
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{mnih2015human}
+Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015).
+Human-level control through deep reinforcement learning.
+\textit{Nature}, 518(7540), 529--533.
+
+\bibitem{wang2016dueling}
+Wang, Z., Schaul, T., Hessel, M., Hasselt, H., Lanctot, M., y Freitas, N. (2016).
+Dueling network architectures for deep reinforcement learning.
+En \textit{Proceedings of the 33rd International Conference on Machine Learning (ICML)}, pp. 1995--2003.
+
+\bibitem{schulman2017ppo}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., y Klimov, O. (2017).
+Proximal policy optimization algorithms.
+\textit{arXiv preprint arXiv:1707.06347}.
+
+\bibitem{hessel2018rainbow}
+Hessel, M., Modayil, J., Van Hasselt, H., et al. (2018).
+Rainbow: Combining improvements in deep reinforcement learning.
+En \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, 32(1).
+
+\bibitem{wydmuch2019vizdoom}
+Wydmuch, M., Kempka, M., y Ja{\'s}kowski, W. (2019).
+ViZDoom competitions: Playing Doom from pixels.
+\textit{IEEE Transactions on Games}, 11(3), 248--259.
+
+\bibitem{towers2024gymnasium}
+Towers, M., Kwiatkowski, A., Terry, J., et al. (2024).
+Gymnasium: A standard interface for reinforcement learning environments.
+\textit{arXiv preprint arXiv:2407.17032}.
+
+\bibitem{liang2018rllib}
+Liang, E., Liaw, R., Nishihara, R., et al. (2018).
+RLlib: Abstractions for distributed reinforcement learning.
+En \textit{Proceedings of the 35th International Conference on Machine Learning (ICML)}, pp. 3053--3062.
+
+\end{thebibliography}
+
+% ============================================================================
+% ANEXOS (no cuentan en el límite de 6-10 páginas)
+% ============================================================================
+\appendix
+\section{Resultados complementarios de arquitectura CNN y soporte C51}
+\label{sec:anexos}
+
+Este anexo recoge los resultados completos de los barridos previos a $10.000$ pasos y el detalle de las arquitecturas convolucionales elegidas para la evaluación final.
+
+En la Fase~2 se probaron $9$ variantes de red sobre entradas de $84 \times 84 \times 4$ combinando número de capas convolucionales ($2$, $3$ o $4$), multiplicador de canales ($0.5\times$, $1\times$ o $2\times$ respecto a la base Nature CNN) y tamaño de la capa densa ($256$, $512$ o $1024$ unidades). La Tabla~\ref{tab:arquitecturas_cnn} detalla las topologías seleccionadas frente a la red base (\texttt{cnn\_01}), y la Figura~\ref{fig:barrido_cnn} muestra los retornos obtenidos en los $10$ episodios \textit{greedy} de cribado: Dueling DQN y Rainbow alcanzaron su mejor media con \texttt{cnn\_03} ($21.2$ y $10.9$), DQN destacó con \texttt{cnn\_07} ($19.6$) y en PPO se eligió \texttt{cnn\_04} al empatar en puntuación con \texttt{cnn\_03} ($18.0$) con menor profundidad.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Detalle de las arquitecturas CNN seleccionadas en el barrido $L_9$ frente a la topología base (\texttt{cnn\_01}), todas con activación ReLU entre capas.}
+    \label{tab:arquitecturas_cnn}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{ID} & \textbf{Diseño $L_9$} & \textbf{Filtros Conv2D} & \textbf{Capa densa} & \textbf{Algoritmo asignado} \\
+        \midrule
+        \texttt{cnn\_01} & 3c, $1\times$, 512 & $[32, 64, 64]$ & $512$ & Referencia base \\
+        \texttt{cnn\_03} & 3c, $2\times$, 1024 & $[64, 128, 128]$ & $1024$ & Dueling DQN y Rainbow \\
+        \texttt{cnn\_04} & 2c, $1\times$, 1024 & $[32, 64]$ & $1024$ & PPO \\
+        \texttt{cnn\_07} & 4c, $1\times$, 256 & $[32, 64, 64, 64]$ & $256$ & DQN \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{barrido_cnn_l9.pdf}
+    \caption{Cribado ortogonal L9 de arquitecturas CNN a $10.000$ pasos y 3 semillas (10 episodios greedy por corrida). Con tono más intenso y borde grueso se destaca la arquitectura seleccionada para cada algoritmo.}
+    \label{fig:barrido_cnn}
+\end{figure}
+
+Por último, la Figura~\ref{fig:barrido_soporte} recoge las pruebas de sensibilidad realizadas sobre Rainbow a $10.000$ pasos ($3$ semillas) al variar el rango $[v_{\min}, v_{\max}]$ de los $51$ átomos de C51. Dado que las medias apenas cambiaron entre $[-100, 100]$ ($7.10 \pm 1.95$), $[-50, 50]$ ($7.41 \pm 3.81$) y $[-25, 50]$ ($7.31 \pm 2.84$), se mantuvo el soporte por defecto $[-100, 100]$ por presentar la menor varianza entre semillas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\linewidth]{barrido_rainbow_soporte.pdf}
+    \caption{Sensibilidad del soporte distribucional C51 $[v_{\min}, v_{\max}]$ en Rainbow a $10.000$ pasos y 3 semillas.}
+    \label{fig:barrido_soporte}
+\end{figure}
+
+\end{document}

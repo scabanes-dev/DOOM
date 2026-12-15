@@ -1,0 +1,49 @@
+algorithms:
+  dqn:
+    training:
+      buffer_size: 5000
+      batch_size: 128
+      learning_starts: 1000
+      target_update_freq: 1000
+      epsilon_decay_steps: 40000
+      min_epsilon: 0.05
+      learning_rate: 0.00005
+      gamma: 0.99
+  dueling:
+    training:
+      buffer_size: 5000
+      batch_size: 128
+      learning_starts: 1000
+      target_update_freq: 1000
+      epsilon_decay_steps: 40000
+      min_epsilon: 0.05
+      learning_rate: 0.00005
+      gamma: 0.90
+  ppo:
+    base_config: ppo_final_tuned_50k.yaml
+  rainbow:
+    base_config: rainbow_final_tuned_50k.yaml
+steps: 10000
+seeds: [0, 1, 2]
+evaluation_episodes: 10
+evaluation_seed: 100
+architecture:
+  base_channels: [32, 64, 64, 64]
+  depths: [2, 3, 4]
+  channel_multipliers: [0.5, 1.0, 2.0]
+  geometry_profiles:
+    current: [[8, 4], [4, 2], [3, 1], [3, 1]]
+    slower_first_downsample: [[6, 3], [4, 2], [3, 1], [3, 1]]
+    smaller_second_kernel: [[8, 4], [3, 2], [3, 1], [3, 1]]
+  head_sizes: [256, 512, 1024]
+  l9_rows:
+    - [1, 1, 0, 1]
+    - [1, 0, 1, 0]
+    - [1, 2, 2, 2]
+    - [0, 1, 1, 2]
+    - [0, 0, 2, 1]
+    - [0, 2, 0, 0]
+    - [2, 1, 2, 0]
+    - [2, 0, 0, 2]
+    - [2, 2, 1, 1]
+output_dir: results/cnn_sweeps

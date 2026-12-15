@@ -1,0 +1,393 @@
+comparison,algorithm,sampled_steps,mean_return,std_across_training_seeds,n_training_seeds,std_across_random_evaluation_episodes,smoothing
+dqn_dueling_random,dqn,1000,8.499608977878813,1.0208175597932634,3,,20-episode moving average
+dqn_dueling_random,dqn,2000,8.563990847284668,1.0322171332912173,3,,20-episode moving average
+dqn_dueling_random,dqn,3000,8.224541803479568,1.1052446960785052,3,,20-episode moving average
+dqn_dueling_random,dqn,4000,8.003257209778948,0.4355291690513506,3,,20-episode moving average
+dqn_dueling_random,dqn,5000,8.70608176924196,0.6322033962897688,3,,20-episode moving average
+dqn_dueling_random,dqn,6000,9.000711735062213,0.745865059622543,3,,20-episode moving average
+dqn_dueling_random,dqn,7000,10.251457672748781,0.8064317065129722,3,,20-episode moving average
+dqn_dueling_random,dqn,8000,10.760965982112415,0.626217381369948,3,,20-episode moving average
+dqn_dueling_random,dqn,9000,11.903633709950684,1.1186369090259474,3,,20-episode moving average
+dqn_dueling_random,dqn,10000,12.381455620484978,0.6493471502356087,3,,20-episode moving average
+dqn_dueling_random,dqn,11000,13.437667617182122,1.330555054130693,3,,20-episode moving average
+dqn_dueling_random,dqn,12000,14.103791824827631,1.2660958957403954,3,,20-episode moving average
+dqn_dueling_random,dqn,13000,15.151094819159335,1.012246831795427,3,,20-episode moving average
+dqn_dueling_random,dqn,14000,14.947576012522088,0.9927742404566471,3,,20-episode moving average
+dqn_dueling_random,dqn,15000,14.664791337512767,0.9351324365866014,3,,20-episode moving average
+dqn_dueling_random,dqn,16000,14.556735551789028,1.19524518638958,3,,20-episode moving average
+dqn_dueling_random,dqn,17000,14.1104811426897,0.4057383384788579,3,,20-episode moving average
+dqn_dueling_random,dqn,18000,13.725381033431365,0.7968747154075523,3,,20-episode moving average
+dqn_dueling_random,dqn,19000,14.559174215118361,0.9422890767000082,3,,20-episode moving average
+dqn_dueling_random,dqn,20000,15.053982964254883,0.4027052736076151,3,,20-episode moving average
+dqn_dueling_random,dqn,21000,15.540942548959531,0.9860615258877682,3,,20-episode moving average
+dqn_dueling_random,dqn,22000,15.742797311446617,1.4519595873332103,3,,20-episode moving average
+dqn_dueling_random,dqn,23000,15.113366504496534,1.0577717092933279,3,,20-episode moving average
+dqn_dueling_random,dqn,24000,14.706298005009613,0.2376225669664133,3,,20-episode moving average
+dqn_dueling_random,dqn,25000,14.405432780847146,0.6268061246323363,3,,20-episode moving average
+dqn_dueling_random,dqn,26000,15.071715083868867,0.5830595804830542,3,,20-episode moving average
+dqn_dueling_random,dqn,27000,14.884665272112159,1.1279722659196711,3,,20-episode moving average
+dqn_dueling_random,dqn,28000,14.441551853943158,0.8747254028611501,3,,20-episode moving average
+dqn_dueling_random,dqn,29000,13.44941193073673,0.9068881601467149,3,,20-episode moving average
+dqn_dueling_random,dqn,30000,14.010746631677103,0.8148114059572946,3,,20-episode moving average
+dqn_dueling_random,dqn,31000,13.98295169956051,1.096769449348739,3,,20-episode moving average
+dqn_dueling_random,dqn,32000,14.901803649670182,0.9908646992908278,3,,20-episode moving average
+dqn_dueling_random,dqn,33000,14.996895321053746,1.1021957116155907,3,,20-episode moving average
+dqn_dueling_random,dqn,34000,14.803960411569108,0.7085623141204226,3,,20-episode moving average
+dqn_dueling_random,dqn,35000,15.224418020317191,1.2016061358806862,3,,20-episode moving average
+dqn_dueling_random,dqn,36000,15.47919028340081,1.0110100851394128,3,,20-episode moving average
+dqn_dueling_random,dqn,37000,16.55865837613022,1.006472263938336,3,,20-episode moving average
+dqn_dueling_random,dqn,38000,16.92521508088656,0.45110452387088973,3,,20-episode moving average
+dqn_dueling_random,dqn,39000,16.540372240519556,0.848782767599606,3,,20-episode moving average
+dqn_dueling_random,dqn,40000,16.540213200008328,0.9566900074017365,3,,20-episode moving average
+dqn_dueling_random,dqn,41000,15.463749676249677,1.5858316925495777,3,,20-episode moving average
+dqn_dueling_random,dqn,42000,15.34371727748691,1.2477625599196895,3,,20-episode moving average
+dqn_dueling_random,dqn,43000,15.035092404523684,1.8350899111750296,3,,20-episode moving average
+dqn_dueling_random,dqn,44000,14.701261652201865,0.907645806008939,3,,20-episode moving average
+dqn_dueling_random,dqn,45000,14.247099447513811,0.21144350298500558,3,,20-episode moving average
+dqn_dueling_random,dqn,46000,14.697830539415392,0.4670973261873531,3,,20-episode moving average
+dqn_dueling_random,dqn,47000,15.149902330932141,1.4578240086784593,3,,20-episode moving average
+dqn_dueling_random,dqn,48000,15.514254789977892,1.0595900855350788,3,,20-episode moving average
+dqn_dueling_random,dqn,49000,16.205603612861626,1.2362612476810666,3,,20-episode moving average
+dqn_dueling_random,dueling,1000,9.353168509803705,0.7444097990122659,3,,20-episode moving average
+dqn_dueling_random,dueling,2000,8.760147968481302,0.5266181384009152,3,,20-episode moving average
+dqn_dueling_random,dueling,3000,8.426264248950128,0.8083532532024037,3,,20-episode moving average
+dqn_dueling_random,dueling,4000,8.303768707482993,1.3927735951203861,3,,20-episode moving average
+dqn_dueling_random,dueling,5000,9.150241962774958,0.9864473070979524,3,,20-episode moving average
+dqn_dueling_random,dueling,6000,9.693353744415836,0.5710203418651227,3,,20-episode moving average
+dqn_dueling_random,dueling,7000,10.701631401312817,0.9567085586681601,3,,20-episode moving average
+dqn_dueling_random,dueling,8000,11.1323990412713,1.1053279570948245,3,,20-episode moving average
+dqn_dueling_random,dueling,9000,12.19957400685622,1.1678110410121092,3,,20-episode moving average
+dqn_dueling_random,dueling,10000,11.852824614773144,0.6318606484075375,3,,20-episode moving average
+dqn_dueling_random,dueling,11000,12.359480744746708,0.5049365175791182,3,,20-episode moving average
+dqn_dueling_random,dueling,12000,12.85293519385161,1.1434004024841984,3,,20-episode moving average
+dqn_dueling_random,dueling,13000,13.776768533581222,1.040947837783132,3,,20-episode moving average
+dqn_dueling_random,dueling,14000,14.668160399149958,0.660838965861295,3,,20-episode moving average
+dqn_dueling_random,dueling,15000,14.64182269505992,0.5990816486616171,3,,20-episode moving average
+dqn_dueling_random,dueling,16000,14.743572154831023,0.7255571782453901,3,,20-episode moving average
+dqn_dueling_random,dueling,17000,15.126768569320658,1.8597124087397037,3,,20-episode moving average
+dqn_dueling_random,dueling,18000,15.2715911503333,1.1097543689748086,3,,20-episode moving average
+dqn_dueling_random,dueling,19000,14.964825100283317,0.9859019392175228,3,,20-episode moving average
+dqn_dueling_random,dueling,20000,15.485709185463309,0.7179967292205943,3,,20-episode moving average
+dqn_dueling_random,dueling,21000,15.69657941211686,0.887217516480064,3,,20-episode moving average
+dqn_dueling_random,dueling,22000,16.11207153574367,1.3928552403823948,3,,20-episode moving average
+dqn_dueling_random,dueling,23000,17.784023228756464,1.250754171691668,3,,20-episode moving average
+dqn_dueling_random,dueling,24000,18.12511938779584,1.1976808396750662,3,,20-episode moving average
+dqn_dueling_random,dueling,25000,17.827105784244452,0.7040170513423463,3,,20-episode moving average
+dqn_dueling_random,dueling,26000,17.8398058741018,0.601227486302411,3,,20-episode moving average
+dqn_dueling_random,dueling,27000,17.519083207966187,0.6607992831010583,3,,20-episode moving average
+dqn_dueling_random,dueling,28000,17.992881107892423,0.8721422901458774,3,,20-episode moving average
+dqn_dueling_random,dueling,29000,18.237988752820215,1.0482847122476675,3,,20-episode moving average
+dqn_dueling_random,dueling,30000,18.603407170342432,0.6142254556079826,3,,20-episode moving average
+dqn_dueling_random,dueling,31000,18.65362381989833,0.49355585652624334,3,,20-episode moving average
+dqn_dueling_random,dueling,32000,18.119874900374356,0.1088064349855567,3,,20-episode moving average
+dqn_dueling_random,dueling,33000,18.18088798203157,0.32339174633231216,3,,20-episode moving average
+dqn_dueling_random,dueling,34000,18.613331891548686,0.7194468066431366,3,,20-episode moving average
+dqn_dueling_random,dueling,35000,18.507149587750295,0.9719013434662156,3,,20-episode moving average
+dqn_dueling_random,dueling,36000,19.083187822288924,0.5062791821228808,3,,20-episode moving average
+dqn_dueling_random,dueling,37000,19.240796280963654,0.7992880311244194,3,,20-episode moving average
+dqn_dueling_random,dueling,38000,19.49499027937788,0.6014940367733095,3,,20-episode moving average
+dqn_dueling_random,dueling,39000,19.193874011981258,1.0738291124347488,3,,20-episode moving average
+dqn_dueling_random,dueling,40000,19.797045203915502,1.087460836224087,3,,20-episode moving average
+dqn_dueling_random,dueling,41000,20.46119672322692,1.1663268903344082,3,,20-episode moving average
+dqn_dueling_random,dueling,42000,20.763241446001768,0.4654440098029645,3,,20-episode moving average
+dqn_dueling_random,dueling,43000,20.704958748195494,0.8322981877457921,3,,20-episode moving average
+dqn_dueling_random,dueling,44000,20.907518774224805,0.4753283182733994,3,,20-episode moving average
+dqn_dueling_random,dueling,45000,20.566446946131435,0.6655936887846663,3,,20-episode moving average
+dqn_dueling_random,dueling,46000,19.661017059464815,0.6738215700358715,3,,20-episode moving average
+dqn_dueling_random,dueling,47000,19.93458231630932,0.8330307144329869,3,,20-episode moving average
+dqn_dueling_random,dueling,48000,19.29296191984979,1.3743994914370108,3,,20-episode moving average
+dqn_dueling_random,dueling,49000,19.554345929310234,0.7607373685506312,3,,20-episode moving average
+dqn_dueling_random,random,1000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,2000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,3000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,4000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,5000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,6000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,7000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,8000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,9000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,10000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,11000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,12000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,13000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,14000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,15000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,16000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,17000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,18000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,19000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,20000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,21000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,22000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,23000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,24000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,25000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,26000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,27000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,28000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,29000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,30000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,31000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,32000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,33000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,34000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,35000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,36000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,37000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,38000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,39000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,40000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,41000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,42000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,43000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,44000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,45000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,46000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,47000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,48000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+dqn_dueling_random,random,49000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,dqn,1000,8.499608977878813,1.0208175597932634,3,,20-episode moving average
+all_models_random,dqn,2000,8.563990847284668,1.0322171332912173,3,,20-episode moving average
+all_models_random,dqn,3000,8.224541803479568,1.1052446960785052,3,,20-episode moving average
+all_models_random,dqn,4000,8.003257209778948,0.4355291690513506,3,,20-episode moving average
+all_models_random,dqn,5000,8.70608176924196,0.6322033962897688,3,,20-episode moving average
+all_models_random,dqn,6000,9.000711735062213,0.745865059622543,3,,20-episode moving average
+all_models_random,dqn,7000,10.251457672748781,0.8064317065129722,3,,20-episode moving average
+all_models_random,dqn,8000,10.760965982112415,0.626217381369948,3,,20-episode moving average
+all_models_random,dqn,9000,11.903633709950684,1.1186369090259474,3,,20-episode moving average
+all_models_random,dqn,10000,12.381455620484978,0.6493471502356087,3,,20-episode moving average
+all_models_random,dqn,11000,13.437667617182122,1.330555054130693,3,,20-episode moving average
+all_models_random,dqn,12000,14.103791824827631,1.2660958957403954,3,,20-episode moving average
+all_models_random,dqn,13000,15.151094819159335,1.012246831795427,3,,20-episode moving average
+all_models_random,dqn,14000,14.947576012522088,0.9927742404566471,3,,20-episode moving average
+all_models_random,dqn,15000,14.664791337512767,0.9351324365866014,3,,20-episode moving average
+all_models_random,dqn,16000,14.556735551789028,1.19524518638958,3,,20-episode moving average
+all_models_random,dqn,17000,14.1104811426897,0.4057383384788579,3,,20-episode moving average
+all_models_random,dqn,18000,13.725381033431365,0.7968747154075523,3,,20-episode moving average
+all_models_random,dqn,19000,14.559174215118361,0.9422890767000082,3,,20-episode moving average
+all_models_random,dqn,20000,15.053982964254883,0.4027052736076151,3,,20-episode moving average
+all_models_random,dqn,21000,15.540942548959531,0.9860615258877682,3,,20-episode moving average
+all_models_random,dqn,22000,15.742797311446617,1.4519595873332103,3,,20-episode moving average
+all_models_random,dqn,23000,15.113366504496534,1.0577717092933279,3,,20-episode moving average
+all_models_random,dqn,24000,14.706298005009613,0.2376225669664133,3,,20-episode moving average
+all_models_random,dqn,25000,14.405432780847146,0.6268061246323363,3,,20-episode moving average
+all_models_random,dqn,26000,15.071715083868867,0.5830595804830542,3,,20-episode moving average
+all_models_random,dqn,27000,14.884665272112159,1.1279722659196711,3,,20-episode moving average
+all_models_random,dqn,28000,14.441551853943158,0.8747254028611501,3,,20-episode moving average
+all_models_random,dqn,29000,13.44941193073673,0.9068881601467149,3,,20-episode moving average
+all_models_random,dqn,30000,14.010746631677103,0.8148114059572946,3,,20-episode moving average
+all_models_random,dqn,31000,13.98295169956051,1.096769449348739,3,,20-episode moving average
+all_models_random,dqn,32000,14.901803649670182,0.9908646992908278,3,,20-episode moving average
+all_models_random,dqn,33000,14.996895321053746,1.1021957116155907,3,,20-episode moving average
+all_models_random,dqn,34000,14.803960411569108,0.7085623141204226,3,,20-episode moving average
+all_models_random,dqn,35000,15.224418020317191,1.2016061358806862,3,,20-episode moving average
+all_models_random,dqn,36000,15.47919028340081,1.0110100851394128,3,,20-episode moving average
+all_models_random,dqn,37000,16.55865837613022,1.006472263938336,3,,20-episode moving average
+all_models_random,dqn,38000,16.92521508088656,0.45110452387088973,3,,20-episode moving average
+all_models_random,dqn,39000,16.540372240519556,0.848782767599606,3,,20-episode moving average
+all_models_random,dqn,40000,16.540213200008328,0.9566900074017365,3,,20-episode moving average
+all_models_random,dqn,41000,15.463749676249677,1.5858316925495777,3,,20-episode moving average
+all_models_random,dqn,42000,15.34371727748691,1.2477625599196895,3,,20-episode moving average
+all_models_random,dqn,43000,15.035092404523684,1.8350899111750296,3,,20-episode moving average
+all_models_random,dqn,44000,14.701261652201865,0.907645806008939,3,,20-episode moving average
+all_models_random,dqn,45000,14.247099447513811,0.21144350298500558,3,,20-episode moving average
+all_models_random,dqn,46000,14.697830539415392,0.4670973261873531,3,,20-episode moving average
+all_models_random,dqn,47000,15.149902330932141,1.4578240086784593,3,,20-episode moving average
+all_models_random,dqn,48000,15.514254789977892,1.0595900855350788,3,,20-episode moving average
+all_models_random,dqn,49000,16.205603612861626,1.2362612476810666,3,,20-episode moving average
+all_models_random,dueling,1000,9.353168509803705,0.7444097990122659,3,,20-episode moving average
+all_models_random,dueling,2000,8.760147968481302,0.5266181384009152,3,,20-episode moving average
+all_models_random,dueling,3000,8.426264248950128,0.8083532532024037,3,,20-episode moving average
+all_models_random,dueling,4000,8.303768707482993,1.3927735951203861,3,,20-episode moving average
+all_models_random,dueling,5000,9.150241962774958,0.9864473070979524,3,,20-episode moving average
+all_models_random,dueling,6000,9.693353744415836,0.5710203418651227,3,,20-episode moving average
+all_models_random,dueling,7000,10.701631401312817,0.9567085586681601,3,,20-episode moving average
+all_models_random,dueling,8000,11.1323990412713,1.1053279570948245,3,,20-episode moving average
+all_models_random,dueling,9000,12.19957400685622,1.1678110410121092,3,,20-episode moving average
+all_models_random,dueling,10000,11.852824614773144,0.6318606484075375,3,,20-episode moving average
+all_models_random,dueling,11000,12.359480744746708,0.5049365175791182,3,,20-episode moving average
+all_models_random,dueling,12000,12.85293519385161,1.1434004024841984,3,,20-episode moving average
+all_models_random,dueling,13000,13.776768533581222,1.040947837783132,3,,20-episode moving average
+all_models_random,dueling,14000,14.668160399149958,0.660838965861295,3,,20-episode moving average
+all_models_random,dueling,15000,14.64182269505992,0.5990816486616171,3,,20-episode moving average
+all_models_random,dueling,16000,14.743572154831023,0.7255571782453901,3,,20-episode moving average
+all_models_random,dueling,17000,15.126768569320658,1.8597124087397037,3,,20-episode moving average
+all_models_random,dueling,18000,15.2715911503333,1.1097543689748086,3,,20-episode moving average
+all_models_random,dueling,19000,14.964825100283317,0.9859019392175228,3,,20-episode moving average
+all_models_random,dueling,20000,15.485709185463309,0.7179967292205943,3,,20-episode moving average
+all_models_random,dueling,21000,15.69657941211686,0.887217516480064,3,,20-episode moving average
+all_models_random,dueling,22000,16.11207153574367,1.3928552403823948,3,,20-episode moving average
+all_models_random,dueling,23000,17.784023228756464,1.250754171691668,3,,20-episode moving average
+all_models_random,dueling,24000,18.12511938779584,1.1976808396750662,3,,20-episode moving average
+all_models_random,dueling,25000,17.827105784244452,0.7040170513423463,3,,20-episode moving average
+all_models_random,dueling,26000,17.8398058741018,0.601227486302411,3,,20-episode moving average
+all_models_random,dueling,27000,17.519083207966187,0.6607992831010583,3,,20-episode moving average
+all_models_random,dueling,28000,17.992881107892423,0.8721422901458774,3,,20-episode moving average
+all_models_random,dueling,29000,18.237988752820215,1.0482847122476675,3,,20-episode moving average
+all_models_random,dueling,30000,18.603407170342432,0.6142254556079826,3,,20-episode moving average
+all_models_random,dueling,31000,18.65362381989833,0.49355585652624334,3,,20-episode moving average
+all_models_random,dueling,32000,18.119874900374356,0.1088064349855567,3,,20-episode moving average
+all_models_random,dueling,33000,18.18088798203157,0.32339174633231216,3,,20-episode moving average
+all_models_random,dueling,34000,18.613331891548686,0.7194468066431366,3,,20-episode moving average
+all_models_random,dueling,35000,18.507149587750295,0.9719013434662156,3,,20-episode moving average
+all_models_random,dueling,36000,19.083187822288924,0.5062791821228808,3,,20-episode moving average
+all_models_random,dueling,37000,19.240796280963654,0.7992880311244194,3,,20-episode moving average
+all_models_random,dueling,38000,19.49499027937788,0.6014940367733095,3,,20-episode moving average
+all_models_random,dueling,39000,19.193874011981258,1.0738291124347488,3,,20-episode moving average
+all_models_random,dueling,40000,19.797045203915502,1.087460836224087,3,,20-episode moving average
+all_models_random,dueling,41000,20.46119672322692,1.1663268903344082,3,,20-episode moving average
+all_models_random,dueling,42000,20.763241446001768,0.4654440098029645,3,,20-episode moving average
+all_models_random,dueling,43000,20.704958748195494,0.8322981877457921,3,,20-episode moving average
+all_models_random,dueling,44000,20.907518774224805,0.4753283182733994,3,,20-episode moving average
+all_models_random,dueling,45000,20.566446946131435,0.6655936887846663,3,,20-episode moving average
+all_models_random,dueling,46000,19.661017059464815,0.6738215700358715,3,,20-episode moving average
+all_models_random,dueling,47000,19.93458231630932,0.8330307144329869,3,,20-episode moving average
+all_models_random,dueling,48000,19.29296191984979,1.3743994914370108,3,,20-episode moving average
+all_models_random,dueling,49000,19.554345929310234,0.7607373685506312,3,,20-episode moving average
+all_models_random,ppo,1000,8.503255208333334,1.8129323392561898,3,,5-iteration moving average
+all_models_random,ppo,2000,9.0625,1.5325062645078915,3,,5-iteration moving average
+all_models_random,ppo,3000,9.626215277777778,0.9791787716573469,3,,5-iteration moving average
+all_models_random,ppo,4000,10.246180555555556,1.1569893573715315,3,,5-iteration moving average
+all_models_random,ppo,5000,12.230121527777778,1.5162229802677998,3,,5-iteration moving average
+all_models_random,ppo,6000,13.031770833333333,2.4876167194722107,3,,5-iteration moving average
+all_models_random,ppo,7000,13.421614583333334,2.769104506804246,3,,5-iteration moving average
+all_models_random,ppo,8000,14.424999999999999,2.1252294266127456,3,,5-iteration moving average
+all_models_random,ppo,9000,16.348828125,2.217717983753826,3,,5-iteration moving average
+all_models_random,ppo,10000,16.72170138888889,2.343078234490619,3,,5-iteration moving average
+all_models_random,ppo,11000,16.830729166666664,2.597359540803196,3,,5-iteration moving average
+all_models_random,ppo,12000,16.97222222222222,2.8384845602478497,3,,5-iteration moving average
+all_models_random,ppo,13000,18.499305555555555,2.8728054140761192,3,,5-iteration moving average
+all_models_random,ppo,14000,18.250694444444445,1.9310549039456306,3,,5-iteration moving average
+all_models_random,ppo,15000,18.3515625,1.048112090376338,3,,5-iteration moving average
+all_models_random,ppo,16000,18.469444444444445,0.9730234793457049,3,,5-iteration moving average
+all_models_random,ppo,17000,19.063541666666666,0.9694557614350585,3,,5-iteration moving average
+all_models_random,ppo,18000,19.2,0.9069290240308941,3,,5-iteration moving average
+all_models_random,ppo,19000,19.583333333333332,1.2437300069349713,3,,5-iteration moving average
+all_models_random,ppo,20000,20.01597222222222,1.7391132376573595,3,,5-iteration moving average
+all_models_random,ppo,21000,19.374479166666667,1.828552646641424,3,,5-iteration moving average
+all_models_random,ppo,22000,18.967708333333334,2.217969509306421,3,,5-iteration moving average
+all_models_random,ppo,23000,18.657118055555557,2.55096001118881,3,,5-iteration moving average
+all_models_random,ppo,24000,18.559722222222224,2.0615565556391524,3,,5-iteration moving average
+all_models_random,ppo,25000,19.85503472222222,1.3737982920366922,3,,5-iteration moving average
+all_models_random,ppo,26000,20.49791666666667,0.9555465973821059,3,,5-iteration moving average
+all_models_random,ppo,27000,19.6203125,0.6566421612654711,3,,5-iteration moving average
+all_models_random,ppo,28000,19.070833333333333,1.1269748612826116,3,,5-iteration moving average
+all_models_random,ppo,29000,18.604861111111113,1.3810264434191102,3,,5-iteration moving average
+all_models_random,ppo,30000,18.781770833333333,0.3521868170570779,3,,5-iteration moving average
+all_models_random,ppo,31000,19.466493055555556,1.1073700855911675,3,,5-iteration moving average
+all_models_random,ppo,32000,19.477777777777778,1.2318559720204583,3,,5-iteration moving average
+all_models_random,ppo,33000,20.429079861111113,0.32612598842324614,3,,5-iteration moving average
+all_models_random,ppo,34000,20.105729166666666,1.1463940389476575,3,,5-iteration moving average
+all_models_random,ppo,35000,20.205121527777777,0.6309342959587284,3,,5-iteration moving average
+all_models_random,ppo,36000,20.195833333333333,1.3249052748285517,3,,5-iteration moving average
+all_models_random,ppo,37000,20.76111111111111,0.6009640832685917,3,,5-iteration moving average
+all_models_random,ppo,38000,20.664930555555554,1.5442017289047663,3,,5-iteration moving average
+all_models_random,ppo,39000,20.530034722222222,0.987606975032825,3,,5-iteration moving average
+all_models_random,ppo,40000,19.650694444444444,0.11946463007730146,3,,5-iteration moving average
+all_models_random,ppo,41000,19.166319444444444,0.9640061130387503,3,,5-iteration moving average
+all_models_random,ppo,42000,19.075694444444444,0.9521575362120656,3,,5-iteration moving average
+all_models_random,ppo,43000,20.4109375,1.388469836955984,3,,5-iteration moving average
+all_models_random,ppo,44000,20.211111111111112,1.0282487659566428,3,,5-iteration moving average
+all_models_random,ppo,45000,19.671875,1.6743043314203547,3,,5-iteration moving average
+all_models_random,ppo,46000,19.115972222222222,0.9126578746820397,3,,5-iteration moving average
+all_models_random,ppo,47000,19.950520833333332,1.2485741288862562,3,,5-iteration moving average
+all_models_random,ppo,48000,20.275,1.5880193813538799,3,,5-iteration moving average
+all_models_random,ppo,49000,19.885590277777776,2.306908135814512,3,,5-iteration moving average
+all_models_random,rainbow,1000,8.928571428571429,1.011834731470275,3,,5-iteration moving average
+all_models_random,rainbow,2000,8.678571428571429,0.2041241452319317,3,,5-iteration moving average
+all_models_random,rainbow,3000,8.488095238095237,0.8671701834035386,3,,5-iteration moving average
+all_models_random,rainbow,4000,8.586309523809524,0.7215988473812512,3,,5-iteration moving average
+all_models_random,rainbow,5000,8.692857142857143,0.7227180837445741,3,,5-iteration moving average
+all_models_random,rainbow,6000,8.363624338624339,0.907059781161109,3,,5-iteration moving average
+all_models_random,rainbow,7000,8.60383597883598,1.4608185221779295,3,,5-iteration moving average
+all_models_random,rainbow,8000,8.605820105820106,1.150068615487693,3,,5-iteration moving average
+all_models_random,rainbow,9000,8.566534391534391,1.228478385272244,3,,5-iteration moving average
+all_models_random,rainbow,10000,8.691931216931216,1.6817409234253942,3,,5-iteration moving average
+all_models_random,rainbow,11000,9.074603174603174,2.0344423710975135,3,,5-iteration moving average
+all_models_random,rainbow,12000,8.850343915343917,2.0127078444078803,3,,5-iteration moving average
+all_models_random,rainbow,13000,9.219391534391534,1.857336693783955,3,,5-iteration moving average
+all_models_random,rainbow,14000,9.038968253968253,1.718236302559578,3,,5-iteration moving average
+all_models_random,rainbow,15000,8.837380952380952,1.3762196816805434,3,,5-iteration moving average
+all_models_random,rainbow,16000,8.843862433862434,1.3384023327418377,3,,5-iteration moving average
+all_models_random,rainbow,17000,8.91957671957672,1.0952097387889113,3,,5-iteration moving average
+all_models_random,rainbow,18000,8.795370370370371,1.5325834653712251,3,,5-iteration moving average
+all_models_random,rainbow,19000,9.221428571428572,1.663657430742035,3,,5-iteration moving average
+all_models_random,rainbow,20000,9.348809523809525,1.6945811438855316,3,,5-iteration moving average
+all_models_random,rainbow,21000,9.729285714285714,1.6788166768942614,3,,5-iteration moving average
+all_models_random,rainbow,22000,9.676349206349206,1.8191847506414762,3,,5-iteration moving average
+all_models_random,rainbow,23000,9.77846560846561,1.9430435568371625,3,,5-iteration moving average
+all_models_random,rainbow,24000,9.609814814814815,2.0822928420435383,3,,5-iteration moving average
+all_models_random,rainbow,25000,9.864973544973545,1.9254849235629234,3,,5-iteration moving average
+all_models_random,rainbow,26000,9.488862433862433,1.6827118564364916,3,,5-iteration moving average
+all_models_random,rainbow,27000,9.508862433862435,1.9539043271054846,3,,5-iteration moving average
+all_models_random,rainbow,28000,9.632539682539683,2.0570297414439223,3,,5-iteration moving average
+all_models_random,rainbow,29000,9.91904761904762,1.9592240647562615,3,,5-iteration moving average
+all_models_random,rainbow,30000,9.693650793650793,2.005133586469609,3,,5-iteration moving average
+all_models_random,rainbow,31000,10.15031746031746,2.3027360415522904,3,,5-iteration moving average
+all_models_random,rainbow,32000,10.26063492063492,1.7907111076611526,3,,5-iteration moving average
+all_models_random,rainbow,33000,10.038544973544973,1.4260397633977542,3,,5-iteration moving average
+all_models_random,rainbow,34000,10.013148148148147,1.4536388881660973,3,,5-iteration moving average
+all_models_random,rainbow,35000,9.902433862433861,1.3130081612080318,3,,5-iteration moving average
+all_models_random,rainbow,36000,9.314285714285715,0.9555795054039534,3,,5-iteration moving average
+all_models_random,rainbow,37000,9.927777777777779,0.5946953433820789,3,,5-iteration moving average
+all_models_random,rainbow,38000,10.190343915343917,0.7752688947265219,3,,5-iteration moving average
+all_models_random,rainbow,39000,9.705185185185185,0.506801912922947,3,,5-iteration moving average
+all_models_random,rainbow,40000,9.682962962962963,0.4696565860987506,3,,5-iteration moving average
+all_models_random,rainbow,41000,10.288571428571428,0.7288185336738189,3,,5-iteration moving average
+all_models_random,rainbow,42000,9.813968253968254,1.0495797368883761,3,,5-iteration moving average
+all_models_random,rainbow,43000,9.808333333333334,0.6716185423023432,3,,5-iteration moving average
+all_models_random,rainbow,44000,10.086349206349206,0.915315440576154,3,,5-iteration moving average
+all_models_random,rainbow,45000,10.13952380952381,0.8246918616469223,3,,5-iteration moving average
+all_models_random,rainbow,46000,9.881666666666666,0.38956324750869903,3,,5-iteration moving average
+all_models_random,rainbow,47000,10.150714285714285,0.5261314697936067,3,,5-iteration moving average
+all_models_random,rainbow,48000,10.223412698412698,0.4845070717179692,3,,5-iteration moving average
+all_models_random,rainbow,49000,10.832222222222223,0.5631515738567319,3,,5-iteration moving average
+all_models_random,random,1000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,2000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,3000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,4000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,5000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,6000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,7000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,8000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,9000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,10000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,11000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,12000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,13000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,14000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,15000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,16000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,17000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,18000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,19000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,20000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,21000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,22000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,23000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,24000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,25000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,26000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,27000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,28000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,29000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,30000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,31000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,32000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,33000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,34000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,35000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,36000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,37000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,38000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,39000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,40000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,41000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,42000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,43000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,44000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,45000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,46000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,47000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,48000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline
+all_models_random,random,49000,7.72,,0,3.6717298375561347,fixed 50-episode evaluation baseline

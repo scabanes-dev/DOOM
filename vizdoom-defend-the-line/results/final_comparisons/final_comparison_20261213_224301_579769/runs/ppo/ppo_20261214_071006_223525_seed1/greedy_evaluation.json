@@ -1,0 +1,9 @@
+{
+  "checkpoint": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\final_comparisons\\final_comparison_20261213_224301_579769\\runs\\ppo\\ppo_20261214_071006_223525_seed1\\checkpoint",
+  "episodes": 50,
+  "seed": 200,
+  "mean_return": 21.48,
+  "std_return": 5.032852074122585,
+  "mean_episode_length": 207.74,
+  "episode_csv": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\final_comparisons\\final_comparison_20261213_224301_579769\\runs\\ppo\\ppo_20261214_071006_223525_seed1\\greedy_evaluation.csv"
+}

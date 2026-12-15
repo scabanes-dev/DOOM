@@ -1,0 +1,21 @@
+{
+  "run_id": "dqn_20261209_110001_372465_seed2",
+  "created_at": "2026-12-09T11:00:01+01:00",
+  "parameters": {
+    "algorithm": "dqn",
+    "steps": 10000,
+    "seed": 2,
+    "buffer_size": 5000,
+    "batch_size": 128,
+    "learning_starts": 1000,
+    "target_update_freq": 1000,
+    "epsilon_decay_steps": 40000,
+    "min_epsilon": 0.05,
+    "learning_rate": 0.001,
+    "gamma": 0.995,
+    "save_path": null,
+    "log_dir": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\sweeps\\sweep_20261208_221422_788661\\runs"
+  },
+  "duration_seconds": 292.1382238999995,
+  "episodes_completed": 67
+}

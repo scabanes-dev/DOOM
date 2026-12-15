@@ -1,0 +1,21 @@
+{
+  "run_id": "dueling_20261209_170350_388292_seed0",
+  "created_at": "2026-12-09T17:03:50+01:00",
+  "parameters": {
+    "algorithm": "dueling",
+    "steps": 10000,
+    "seed": 0,
+    "buffer_size": 5000,
+    "batch_size": 128,
+    "learning_starts": 1000,
+    "target_update_freq": 1000,
+    "epsilon_decay_steps": 40000,
+    "min_epsilon": 0.05,
+    "learning_rate": 0.0005,
+    "gamma": 0.95,
+    "save_path": null,
+    "log_dir": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\sweeps\\sweep_20261208_221422_788661\\runs"
+  },
+  "duration_seconds": 294.4815407999995,
+  "episodes_completed": 64
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": "dqn_20261214_010353_042022_seed2",
+  "created_at": "2026-12-14T01:03:53+01:00",
+  "parameters": {
+    "algorithm": "dqn",
+    "steps": 50000,
+    "seed": 2,
+    "buffer_size": 5000,
+    "batch_size": 128,
+    "learning_starts": 1000,
+    "target_update_freq": 1000,
+    "epsilon_decay_steps": 40000,
+    "min_epsilon": 0.05,
+    "learning_rate": 5e-05,
+    "gamma": 0.99,
+    "save_path": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\final_comparisons\\final_comparison_20261213_224301_579769\\checkpoints\\dqn_seed2.pt",
+    "log_dir": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\final_comparisons\\final_comparison_20261213_224301_579769\\runs\\dqn"
+  },
+  "architecture": {
+    "conv_filters": [
+      [
+        32,
+        8,
+        4
+      ],
+      [
+        64,
+        3,
+        2
+      ],
+      [
+        64,
+        3,
+        1
+      ],
+      [
+        64,
+        3,
+        1
+      ]
+    ],
+    "head_size": 256
+  },
+  "duration_seconds": 1963.7383241000025,
+  "episodes_completed": 292
+}

@@ -1,0 +1,30 @@
+algorithms:
+  - dqn
+  - dueling
+steps: 10000
+seeds:
+  - 0
+  - 1
+  - 2
+selection_episodes: 10
+grid:
+  learning_rate:
+    - 0.00001
+    - 0.00005
+    - 0.0001
+    - 0.0005
+    - 0.001
+  gamma:
+    - 0.90
+    - 0.95
+    - 0.99
+    - 0.995
+    - 0.999
+base:
+  buffer_size: 5000
+  batch_size: 128
+  learning_starts: 1000
+  target_update_freq: 1000
+  epsilon_decay_steps: 40000
+  min_epsilon: 0.05
+output_dir: results/sweeps

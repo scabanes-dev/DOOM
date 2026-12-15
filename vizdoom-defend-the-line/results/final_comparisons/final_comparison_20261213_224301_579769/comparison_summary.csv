@@ -1,0 +1,18 @@
+row_type,algorithm,training_seed,evaluation_seed,episodes_per_checkpoint,mean_return,std_return_across_episodes,mean_return_across_training_seeds,std_return_across_training_seeds,learning_rate,gamma,architecture
+checkpoint,dqn,0,200,50,11.36,4.958870839213298,,,5e-05,0.99,"{""conv_filters"": [[32, 8, 4], [64, 3, 2], [64, 3, 1], [64, 3, 1]], ""head_size"": 256}"
+checkpoint,dqn,1,200,50,18.8,4.898979485566356,,,5e-05,0.99,"{""conv_filters"": [[32, 8, 4], [64, 3, 2], [64, 3, 1], [64, 3, 1]], ""head_size"": 256}"
+checkpoint,dqn,2,200,50,13.62,4.745060589707996,,,5e-05,0.99,"{""conv_filters"": [[32, 8, 4], [64, 3, 2], [64, 3, 1], [64, 3, 1]], ""head_size"": 256}"
+checkpoint,dueling,0,200,50,20.84,4.7973325921807835,,,5e-05,0.9,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+checkpoint,dueling,1,200,50,21.36,4.958870839213298,,,5e-05,0.9,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+checkpoint,dueling,2,200,50,22.18,5.530605753441479,,,5e-05,0.9,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+checkpoint,ppo,0,200,50,21.68,4.965641952456902,,,0.0005,0.9,"{""conv_filters"": [[32, 6, 3], [64, 4, 2]], ""head_size"": 1024}"
+checkpoint,ppo,1,200,50,21.48,5.032852074122585,,,0.0005,0.9,"{""conv_filters"": [[32, 6, 3], [64, 4, 2]], ""head_size"": 1024}"
+checkpoint,ppo,2,200,50,21.2,4.358898943540674,,,0.0005,0.9,"{""conv_filters"": [[32, 6, 3], [64, 4, 2]], ""head_size"": 1024}"
+checkpoint,rainbow,0,200,50,13.4,4.608687448721165,,,5e-05,0.999,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+checkpoint,rainbow,1,200,50,10.3,2.6551836094703507,,,5e-05,0.999,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+checkpoint,rainbow,2,200,50,11.16,3.2271349522447927,,,5e-05,0.999,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+algorithm_summary,dqn,"0,1,2",200,50,,,14.593333333333334,3.814306402654792,5e-05,0.99,"{""conv_filters"": [[32, 8, 4], [64, 3, 2], [64, 3, 1], [64, 3, 1]], ""head_size"": 256}"
+algorithm_summary,dueling,"0,1,2",200,50,,,21.46,0.6755738301621814,5e-05,0.9,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+algorithm_summary,ppo,"0,1,2",200,50,,,21.453333333333333,0.2411085509336686,0.0005,0.9,"{""conv_filters"": [[32, 6, 3], [64, 4, 2]], ""head_size"": 1024}"
+algorithm_summary,rainbow,"0,1,2",200,50,,,11.620000000000001,1.600374956064984,5e-05,0.999,"{""conv_filters"": [[64, 8, 4], [128, 3, 2], [128, 3, 1]], ""head_size"": 1024}"
+random_baseline,random,n/a,200,50,7.72,3.6717298375561347,,,,,RandomAgent

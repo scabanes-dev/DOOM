@@ -1,0 +1,10 @@
+algorithm: rainbow
+base_config: rainbow_final_tuned_50k.yaml
+steps: 10000
+seeds: [0, 1, 2]
+selection_iterations: 10
+support_ranges:
+  - {v_min: -100.0, v_max: 100.0}
+  - {v_min: -50.0, v_max: 50.0}
+  - {v_min: -25.0, v_max: 50.0}
+output_dir: results/rllib_sweeps

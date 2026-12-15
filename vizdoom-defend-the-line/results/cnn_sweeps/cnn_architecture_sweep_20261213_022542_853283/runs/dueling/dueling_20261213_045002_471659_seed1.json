@@ -1,0 +1,41 @@
+{
+  "run_id": "dueling_20261213_045002_471659_seed1",
+  "created_at": "2026-12-13T04:50:02+01:00",
+  "parameters": {
+    "algorithm": "dueling",
+    "steps": 10000,
+    "seed": 1,
+    "buffer_size": 5000,
+    "batch_size": 128,
+    "learning_starts": 1000,
+    "target_update_freq": 1000,
+    "epsilon_decay_steps": 40000,
+    "min_epsilon": 0.05,
+    "learning_rate": 5e-05,
+    "gamma": 0.9,
+    "save_path": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\cnn_sweeps\\cnn_architecture_sweep_20261213_022542_853283\\checkpoints\\dueling_cnn_01_seed1.pt",
+    "log_dir": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\cnn_sweeps\\cnn_architecture_sweep_20261213_022542_853283\\runs\\dueling"
+  },
+  "architecture": {
+    "conv_filters": [
+      [
+        32,
+        8,
+        4
+      ],
+      [
+        64,
+        4,
+        2
+      ],
+      [
+        64,
+        3,
+        1
+      ]
+    ],
+    "head_size": 512
+  },
+  "duration_seconds": 318.49398940001265,
+  "episodes_completed": 64
+}

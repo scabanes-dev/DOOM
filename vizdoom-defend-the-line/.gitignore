@@ -1,4 +1,5 @@
 .venv/
+.venv-rllib/
 __pycache__/
 *.py[cod]
 
@@ -6,3 +7,12 @@ results/models/*
 !results/models/.gitkeep
 results/runs/*
 !results/runs/.gitkeep
+results/final_runs/
+results/evaluations/
+results/rllib_runs/
+results/rllib_evaluations/
+results/cnn_sweeps/**/checkpoints/
+results/cnn_sweeps/**/checkpoint/
+results/final_comparisons/**/checkpoint/
+results/rllib_sweeps/**/checkpoint/
+*.pkl

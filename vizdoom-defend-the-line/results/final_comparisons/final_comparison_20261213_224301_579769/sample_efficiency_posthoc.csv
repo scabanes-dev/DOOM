@@ -1,0 +1,17 @@
+row_type,algorithm,seed,threshold_return,bin_size_steps,consecutive_bins_required,sustained_steps,steps_to_threshold,reached,n_training_seeds,mean_steps_across_reached_seeds,std_steps_across_reached_seeds,seed_steps
+training_seed,dqn,0,15.0,5000,2,10000,40000,True,1,,,
+training_seed,dqn,1,15.0,5000,2,10000,,False,1,,,
+training_seed,dqn,2,15.0,5000,2,10000,20000,True,1,,,
+training_seed,dueling,0,15.0,5000,2,10000,30000,True,1,,,
+training_seed,dueling,1,15.0,5000,2,10000,20000,True,1,,,
+training_seed,dueling,2,15.0,5000,2,10000,25000,True,1,,,
+training_seed,ppo,0,15.0,5000,2,10000,20000,True,1,,,
+training_seed,ppo,1,15.0,5000,2,10000,15000,True,1,,,
+training_seed,ppo,2,15.0,5000,2,10000,15000,True,1,,,
+training_seed,rainbow,0,15.0,5000,2,10000,,False,1,,,
+training_seed,rainbow,1,15.0,5000,2,10000,,False,1,,,
+training_seed,rainbow,2,15.0,5000,2,10000,,False,1,,,
+algorithm_summary,dqn,,15.0,5000,2,10000,,False,2,30000,14142.13562373095,0:40000;1:not reached;2:20000
+algorithm_summary,dueling,,15.0,5000,2,10000,,True,3,25000,5000.0,0:30000;1:20000;2:25000
+algorithm_summary,ppo,,15.0,5000,2,10000,,True,3,16666.666666666668,2886.751345948129,0:20000;1:15000;2:15000
+algorithm_summary,rainbow,,15.0,5000,2,10000,,False,0,,,0:not reached;1:not reached;2:not reached

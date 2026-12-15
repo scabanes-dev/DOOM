@@ -1,0 +1,12 @@
+{
+  "algorithm": "ppo",
+  "run_id": "ppo_20261213_081924_863291_seed0",
+  "seed": 0,
+  "requested_steps": 10000,
+  "sampled_steps": 10240,
+  "training_iterations": 20,
+  "duration_seconds": 118.72653079999145,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce GTX 1060 6GB",
+  "checkpoint": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\cnn_sweeps\\cnn_architecture_sweep_20261213_022542_853283\\runs\\ppo\\ppo_20261213_081924_863291_seed0\\checkpoint"
+}

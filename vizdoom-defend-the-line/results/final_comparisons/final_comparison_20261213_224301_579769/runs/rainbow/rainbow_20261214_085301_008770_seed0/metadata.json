@@ -1,0 +1,12 @@
+{
+  "algorithm": "rainbow",
+  "run_id": "rainbow_20261214_085301_008770_seed0",
+  "seed": 0,
+  "requested_steps": 50000,
+  "sampled_steps": 50000,
+  "training_iterations": 50,
+  "duration_seconds": 9361.797796800005,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce GTX 1060 6GB",
+  "checkpoint": "C:\\Users\\Pc\\Documents\\GitHub\\DOOM\\vizdoom-defend-the-line\\results\\final_comparisons\\final_comparison_20261213_224301_579769\\runs\\rainbow\\rainbow_20261214_085301_008770_seed0\\checkpoint"
+}

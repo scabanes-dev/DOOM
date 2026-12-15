@@ -1,0 +1,36 @@
+algorithms:
+  ppo:
+    grid:
+      learning_rate:
+        - 0.00001
+        - 0.00005
+        - 0.0001
+        - 0.0005
+        - 0.001
+      gamma:
+        - 0.90
+        - 0.95
+        - 0.99
+        - 0.995
+        - 0.999
+  rainbow:
+    grid:
+      learning_rate:
+        - 0.00001
+        - 0.00005
+        - 0.0001
+        - 0.0005
+        - 0.001
+      gamma:
+        - 0.90
+        - 0.95
+        - 0.99
+        - 0.995
+        - 0.999
+steps: 10000
+seeds:
+  - 0
+  - 1
+  - 2
+selection_iterations: 10
+output_dir: results/rllib_sweeps
