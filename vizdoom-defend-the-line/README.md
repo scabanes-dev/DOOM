@@ -205,10 +205,10 @@ después las configuraciones seleccionadas con el presupuesto final.
 Cada JSON de corrida registra el tiempo real de entrenamiento; usa esos valores
 para informar el coste experimental, no una estimación previa.
 
-El informe actual es útil para inspeccionar el entrenamiento, pero no sustituye
-las figuras comparativas exigidas. La evaluación imprime sus estadísticas; sus
-resultados por episodio todavía deben guardarse en CSV/JSON para reproducir el
-análisis.
+Los informes de barrido permiten inspeccionar la calibración inicial, mientras que
+la comparativa final (`scripts/run_final_comparison.py`) guarda en CSV/JSON
+tanto las curvas de entrenamiento como las evaluaciones separadas por episodio en
+`results/final_comparisons/`.
 
 ## Diseño experimental exigido
 
@@ -231,15 +231,10 @@ análisis.
    configuración de cada experimento en vez de depender solo de valores
    escritos en los scripts.
 
-El barrido está implementado; falta interpretar y justificar sus resultados,
-guardar las evaluaciones finales en bruto y generar las comparaciones de
-resultados.
-Rainbow, reward shaping, ablations y una comparación con SB3 son ampliaciones,
-no sustituyen los requisitos mínimos.
-
-Como extensiones opcionales, se añadieron configuraciones de **PPO** y
-**Rainbow** con Ray RLlib. No reemplazan DQN ni Dueling DQN, y todavía requieren
-instalación y ejecución separadas para validar sus resultados.
+Las ampliaciones con **PPO** y **Rainbow** en Ray RLlib complementan a DQN y
+Dueling DQN mediante un entorno virtual separado (`.venv-rllib`, detallado en
+`requirements-rllib.txt`), manteniendo exactamente el mismo protocolo de
+evaluación y semillas.
 
 ### Barrido de arquitectura CNN en los cuatro modelos
 
@@ -455,24 +450,11 @@ Primero se puede validar el presupuesto sin iniciar entrenamiento:
 Los resultados por seed, el resumen y el HTML comparativo quedan agrupados en
 `results/rllib_sweeps/rainbow_support_sweep_<timestamp>/`.
 
-## Entrega académica
+## Material de entrega
 
-- Repositorio público de GitHub, con instrucciones que permitan clonar,
-  instalar y reproducir los experimentos en un entorno limpio.
-- `requirements.txt` con versiones exactas; resultados brutos CSV/JSON y
-  checkpoints de menos de 50 MB que se usen en la memoria.
-- Memoria de un máximo de 6–10 páginas (sin portada, referencias ni anexos):
-  introducción, MDP, métodos, diseño experimental, resultados, discusión y
-  limitaciones, conclusiones, declaración de IA y referencias.
-- Exposición oral de 5–10 minutos y unos 5 minutos de preguntas; preparar una
-  demostración o vídeo del agente y poder explicar el código, hiperparámetros y
-  resultados.
-- Declarar en la memoria qué herramientas de IA se usaron, para qué y qué se
-  verificó personalmente; el estudiante debe poder defender todo el trabajo.
-- El trabajo es individual, representa el 40 % de la nota de la asignatura y
-  requiere al menos un 5. El reparto indicado es memoria 40 %, código 20 % y
-  exposición 40 %.
-
-Fechas indicadas en la propuesta: tema, 20 de noviembre de 2026 (recomendado);
-memoria y repositorio, 18 de diciembre de 2026; exposición, 22 de diciembre de
-2026.
+- **Memoria:** [memoria/memoria.pdf](memoria/memoria.pdf) (compilada desde `memoria/memoria/memoria.tex`).
+- **Presentación interactiva (recomendada):** [Presentación online con vídeos reproducibles](https://claude.ai/artifact/C1EyVa4FRDm1JNGa5Pdxyg#slide-3dd33bdac6c2) (enlace también guardado en [presentacion/Link_presentacion.txt](presentacion/Link_presentacion.txt)).
+- **Presentación en PDF (estática):** [presentacion/ViZDoom Defend the Line.pdf](presentacion/ViZDoom%20Defend%20the%20Line.pdf) es una exportación estática sin vídeos reproducibles; las grabaciones de ejecución (`dueling_dqn_gameplay.gif`, `ppo_gameplay.gif`) y las visualizaciones de preprocesado y activaciones convolucionales (`presentacion/frames_convolucion/`) se incluyen aparte en `presentacion/`.
+- **Reproducibilidad:** `requirements.txt` y `requirements-rllib.txt` con versiones
+  exactas, configuraciones YAML en `configs/`, resultados en bruto CSV/JSON en
+  `results/` y checkpoints finales `.pt`.
