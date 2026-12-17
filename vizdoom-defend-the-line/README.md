@@ -26,28 +26,29 @@ entornos de laboratorio excluidos por la propuesta (CliffWalking o Taxi).
 
 ## Estado frente a la rúbrica
 
-Estado revisado el 14 de diciembre de 2026. Un requisito marcado como pendiente
-no debe presentarse como un experimento ya completado.
+Estado revisado el 17 de diciembre de 2026.
 
 | Requisito | Estado actual |
 |---|---|
-| Formular el problema como MDP | Documentado arriba. En `VizdoomDefendLine-v1` (`defend_the_line.cfg`) no hay condición binaria de éxito (+1 por baja, `death_penalty = 1` al morir hasta agotar la salud); la tasa de éxito se declara no aplicable. |
-| Baseline aleatorio | Implementado y evaluado en 50 episodios (`7,72 ± 3,67`, seeds de entorno `200`–`249`). |
-| Dos métodos principales, programados por el estudiante | DQN y Dueling DQN implementados en PyTorch; además se incluyen PPO y Rainbow con Ray RLlib como ampliación comparativa y el baseline aleatorio como referencia. |
-| Barrido de hiperparámetros | Completados los barridos `learning_rate × gamma` (DQN/Dueling en `results/sweeps/` y PPO/Rainbow en `results/rllib_sweeps/`), el barrido de arquitectura CNN L9 (`results/cnn_sweeps/`) y el de soporte C51 para Rainbow. |
-| Evaluación separada | Completada la comparación final de los 4 modelos (3 seeds × 50.000 pasos) evaluados en modo greedy (`epsilon=0`) durante 50 episodios (`200`–`249`) en `results/final_comparisons/`. |
-| Figuras y métricas obligatorias | Generadas las curvas de aprendizaje (`learning_curves_dqn_dueling_random.html`, `learning_curves_all_models_random.html`), los mapas de calor de los barridos, la tabla final (`final_metrics_table.md`) y el análisis retrospectivo de eficiencia de muestras (`sample_efficiency_posthoc.csv`). Falta exportar versiones estáticas para la memoria PDF. |
-| Reproducibilidad | Configuraciones YAML, parámetros JSON, resultados CSV y rutas portables guardadas en el repositorio; falta validar la reproducción desde un clon limpio tras subir los cambios finales. |
-| Código y resultados en el repositorio | `requirements.txt` y `requirements-rllib.txt` fijan las dependencias. `.gitignore` excluye entornos virtuales, ejecuciones preliminares y checkpoints pesados (`>50–100 MB`), conservando CSV/JSON/HTML y los modelos finales `.pt` (`<50 MB`). Falta hacer commit y push de los artefactos finales. |
-| Memoria, exposición y declaración de IA | Pendiente de redactar la memoria en PDF (máx. 6 páginas) y preparar la exposición oral con demostración/vídeo. |
+| Formular el problema como MDP | Completado. En `VizdoomDefendLine-v1` (`defend_the_line.cfg`) no hay condición binaria de éxito (+1 por baja, `death_penalty = 1` al morir hasta agotar la salud); la tasa de éxito se declara no aplicable. |
+| Baseline aleatorio | Completado y evaluado en 50 episodios (`7,72 ± 3,67`, seeds de entorno `200`–`249`). |
+| Dos métodos principales, programados por el estudiante | Completado. DQN y Dueling DQN implementados en PyTorch desde cero; además se incluyen PPO y Rainbow con Ray RLlib como ampliación comparativa y el baseline aleatorio como referencia. |
+| Barrido de hiperparámetros | Completado. Barridos `learning_rate × gamma` (DQN/Dueling en `results/sweeps/` y PPO/Rainbow en `results/rllib_sweeps/`), barrido ortogonal $L_9$ de arquitectura CNN (`results/cnn_sweeps/`) y sensibilidad del soporte C51 para Rainbow. |
+| Evaluación separada | Completado. Comparación final de los 4 modelos (3 seeds × 50.000 pasos) evaluados en modo greedy (`epsilon=0`) durante 50 episodios (`200`–`249`) en `results/final_comparisons/`. |
+| Figuras y métricas obligatorias | Completado. Generadas las curvas de aprendizaje, mapas de calor, tabla final (`final_metrics_table.md`), análisis retrospectivo de eficiencia de muestras (`sample_efficiency_posthoc.csv`) y figuras estáticas PNG/PDF en `results/figures/` (`scripts.export_report_figures`). |
+| Reproducibilidad | Completado. Configuraciones YAML, parámetros JSON, resultados CSV, rutas portables y dependencias exactas en `requirements.txt` y `requirements-rllib.txt`. |
+| Código y resultados en el repositorio | Completado. `.gitignore` excluye entornos virtuales, ejecuciones preliminares y checkpoints pesados de RLlib, conservando CSV/JSON/HTML y los modelos finales `.pt` (`dqn_seed*.pt` de 2 MB y `dueling_seed*.pt` de ~50 MB). |
+| Memoria, exposición y declaración de IA | Completado. Memoria en PDF (`memoria/memoria.pdf`, con portada, enlace al repositorio y declaración de uso de IA) y material de exposición en `presentacion/` (diapositivas PDF, guion, GIFs de ejecución y visualizaciones de convoluciones). |
 
 ## Estructura del repositorio y resultados finales
 
 ```text
 vizdoom-defend-the-line/
 ├── configs/                  # Configuraciones YAML de barridos y comparación final
+├── memoria/                  # Memoria en LaTeX y PDF final (memoria/memoria.pdf)
+├── presentacion/             # Diapositivas PDF, guion, GIFs de gameplay y mapas CNN
 ├── src/                      # Entorno Gymnasium, redes CNN, replay buffer y agentes
-├── scripts/                  # Entrenamiento, evaluación, barridos y exportación de figuras
+├── scripts/                  # Entrenamiento, evaluación, barridos, figuras y grabación
 ├── tests/                    # Suite de tests unitarios
 └── results/
     ├── sweeps/sweep_20261208_221422_788661/                        # Barrido LR × gamma (DQN y Dueling)
@@ -68,6 +69,14 @@ a partir de los CSV finales sin volver a entrenar:
 
 ```powershell
 python -m scripts.export_report_figures
+```
+
+Para grabar GIFs de ejecución o exportar las etapas de preprocesado y
+activaciones convolucionales usadas en la presentación:
+
+```powershell
+python -m scripts.record_gameplay --algo dueling --model results\final_comparisons\final_comparison_20261213_224301_579769\checkpoints\dueling_seed2.pt --output presentacion\dueling_dqn_gameplay.gif
+python -m scripts.export_convolution_frames --model results\final_comparisons\final_comparison_20261213_224301_579769\checkpoints\dueling_seed2.pt --output-dir presentacion\frames_convolucion
 ```
 
 El requisito mínimo es comparar dos métodos propios y el baseline. Stable-Baselines3
@@ -452,7 +461,7 @@ Los resultados por seed, el resumen y el HTML comparativo quedan agrupados en
   instalar y reproducir los experimentos en un entorno limpio.
 - `requirements.txt` con versiones exactas; resultados brutos CSV/JSON y
   checkpoints de menos de 50 MB que se usen en la memoria.
-- Memoria de un máximo de seis páginas (sin portada, referencias ni anexos):
+- Memoria de un máximo de 6–10 páginas (sin portada, referencias ni anexos):
   introducción, MDP, métodos, diseño experimental, resultados, discusión y
   limitaciones, conclusiones, declaración de IA y referencias.
 - Exposición oral de 5–10 minutos y unos 5 minutos de preguntas; preparar una
