@@ -81,7 +81,7 @@ def _save_full_pipeline(
     gray: np.ndarray,
     resized: np.ndarray,
     stack: np.ndarray,
-    conv_outputs: list[tuple[str, np.ndarray]],
+    conv_outputs: list[tuple[str, str, np.ndarray]],
     out_path: Path,
 ) -> None:
     n_convs = len(conv_outputs)
@@ -109,14 +109,19 @@ def _save_full_pipeline(
     axes[3].set_title("4. Frame Stack\n4×84×84", color="#f0f0f5", fontsize=9, pad=6)
 
     # 5+. Conv feature maps (3x3 montage of top-9 channels)
-    for i, (name, fmap) in enumerate(conv_outputs):
+    for i, (name, spec, fmap) in enumerate(conv_outputs):
         energies = fmap.mean(axis=(1, 2))
         top9 = fmap[np.argsort(energies)[::-1][:9]]
         ch, fh, fw = fmap.shape
         rows_list = [np.hstack([top9[r * 3 + c] for c in range(3)]) for r in range(3)]
         grid = np.vstack(rows_list)
         axes[4 + i].imshow(grid, cmap="inferno", interpolation="nearest")
-        axes[4 + i].set_title(f"{5 + i}. {name}\n{ch}×{fh}×{fw}", color="#f0f0f5", fontsize=9, pad=6)
+        axes[4 + i].set_title(
+            f"{5 + i}. {name}\n{spec} → {ch}×{fh}×{fw}",
+            color="#f0f0f5",
+            fontsize=8.5,
+            pad=6,
+        )
 
     for ax in axes:
         ax.set_xticks([])
@@ -193,21 +198,30 @@ def export_frames(
 
         # Extract intermediate activations after each ReLU in q_net.features
         x = torch.as_tensor(state, dtype=torch.uint8, device=device).unsqueeze(0).float().div(255.0)
-        conv_outputs: list[tuple[str, np.ndarray]] = []
+        conv_outputs: list[tuple[str, str, np.ndarray]] = []
         conv_idx = 0
+        last_conv: nn.Conv2d | None = None
         with torch.no_grad():
             for layer in q_net.features:
                 x = layer(x)
-                if isinstance(layer, nn.ReLU):
+                if isinstance(layer, nn.Conv2d):
+                    last_conv = layer
+                elif isinstance(layer, nn.ReLU):
                     conv_idx += 1
                     fmap = x.squeeze(0).cpu().numpy()
                     name = f"Conv{conv_idx} + ReLU"
-                    conv_outputs.append((name, fmap))
+                    if last_conv is not None:
+                        kh, kw = last_conv.kernel_size
+                        sh = last_conv.stride[0]
+                        spec = f"{last_conv.out_channels} filtros {kh}×{kw}, stride={sh}"
+                    else:
+                        spec = f"{fmap.shape[0]} filtros"
+                    conv_outputs.append((name, spec, fmap))
                     ch, fh, fw = fmap.shape
                     _save_grid(
                         fmap,
                         output_dir / f"0{4 + conv_idx}_conv{conv_idx}_activaciones.png",
-                        title=f"{name} ({ch} filtros, {fh}×{fw}) — Top 16 activaciones",
+                        title=f"{name} ({spec} → {ch}×{fh}×{fw})",
                     )
 
         _save_full_pipeline(
